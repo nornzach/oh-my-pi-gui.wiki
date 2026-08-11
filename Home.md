@@ -22,15 +22,16 @@ The TUI and GUI coexist and share the same `~/.omp` config and sessions.
 - **Parallel sessions** — up to 10 tabs, each with its own sidecar and optional git worktree
 - **Command palette** — every `/` command as a searchable menu (`⌘K`)
 - **Visual tool calls** — bash, edit, read, grep, task rendered live with real diffs
+- **Conversation dock** — todos, plan review, subagents, and queued work stay live between the transcript and composer
 - **Model & provider management** — OAuth login, model comparison, usage dashboard
 - **Bundled agent** — zero external dependencies, ships its own omp binary
 
 ## Install
 
-Download the latest `.dmg` from [Releases](https://github.com/nornzach/oh-my-pi-gui/releases):
+Download [**v0.7.3**](https://github.com/nornzach/oh-my-pi-gui/releases/tag/v0.7.3):
 
-- **Apple Silicon:** `omp-<version>-arm64.dmg`
-- **Intel:** `omp-<version>.dmg`
+- **Apple Silicon:** [`omp-0.7.3-arm64.dmg`](https://github.com/nornzach/oh-my-pi-gui/releases/download/v0.7.3/omp-0.7.3-arm64.dmg)
+- **Intel:** [`omp-0.7.3.dmg`](https://github.com/nornzach/oh-my-pi-gui/releases/download/v0.7.3/omp-0.7.3.dmg)
 
 Open the `.dmg`, drag **omp** to **Applications**, then **right-click → Open** (the build is unsigned).
 

@@ -42,9 +42,9 @@
 │  └────────────────────────────────────────────────────────────────┘ │
 │  ┌────────────────────────────────────────────────────────────────┐ │
 │  │                     React Components                             │ │
-│  │  ChatStream · ToolRenderers(28+) · DiffViewer · SubagentTree   │ │
-│  │  ModelPicker · CommandPalette · SettingsForm · StatsDashboard   │ │
-│  │  TerminalPanel · LogViewer · ExtensionDialogs · ApprovalDialog  │ │
+│  │  ChatStream · WorkspaceDock · ToolRenderers(28+) · DiffViewer  │ │
+│  │  Todo/Plan/Agents/Queue cards · ModelPicker · CommandPalette   │ │
+│  │  SettingsForm · StatsDashboard · ExtensionDialogs             │ │
 │  └────────────────────────────────────────────────────────────────┘ │
 └─────────────────────────────────────────────────────────────────────┘
                                 │
@@ -93,8 +93,9 @@ contextBridge.exposeInMainWorld("omp", {
 |---|---|
 | `stores/` | Zustand stores (session, messages, tools, subagents, model, todo, settings, stats, ui, extensionUi) |
 | `components/chat/` | MessageBubble, StreamingText, ThinkingBlock, MarkdownRenderer, CodeBlock |
+| `components/chat/dock/` | WorkspaceDock plus Todo, Plan, Agents, and Queue live cards mounted between transcript and composer |
 | `components/tools/` | 28 named renderers + generic fallback |
-| `components/panels/` | TodoPanel, SubagentPanel, DiffPanel, FilesPanel, TerminalPanel, LogPanel, MemoryPanel |
+| `components/panels/` | Secondary workspace and management surfaces; the workspace drawer mounts Diff, Files, and Logs only |
 | `components/dialogs/` | ExtensionDialogs (select/confirm/input/editor/open_url), ApprovalDialog, CommandPalette, ModelPicker |
 | `components/settings/` | Tabbed settings form (read config.yml + RPC commands) |
 | `components/stats/` | Dashboard views (10 routes matching stats API) |
@@ -102,6 +103,8 @@ contextBridge.exposeInMainWorld("omp", {
 | `hooks/` | useRpcEvent, useSessionList, useStats, useExtensionUi, useVirtualScroll |
 | `lib/` | Event parser, markdown pipeline, diff renderer, theme tokens, keymap |
 | `styles/` | Tailwind config, 95-color theme token system |
+
+`ChatStream` owns the primary vertical composition: virtualized transcript → `WorkspaceDock` → composer. `WorkspaceDock` mounts live Todo, Plan, Agents, and Queue cards; `PanelContainer` is a separate secondary drawer limited to Diff, Files, and Logs.
 
 ## Sidecar Lifecycle
 

@@ -38,14 +38,25 @@
 - **Provider config** — add/edit/remove providers, OAuth login, API keys
 - **Usage dashboard** — requests, tokens, cost, cache-hit, speed, errors with time ranges and charts
 
-## Workspace Panels
+## Conversation Dock
+
+Live execution state renders between the transcript and composer instead of in a separate drawer:
+
+| Card | What it supports |
+|---|---|
+| **Todo** | Phase progress, status cycling, inline editing, drag reorder, and read-only change snapshots preserved in the transcript |
+| **Plan** | Rendered steps or raw Markdown, approval, per-step feedback, refresh, and plan-mode controls |
+| **Agents** | Live roster, list/graph views, labeled tasks, status, and expandable subagent transcripts |
+| **Queue** | Inline queued-message bubbles plus a manager for reorder, remove, clear, and cross-lane moves between steering and follow-up |
+
+Cards self-gate when inactive, collapse independently, and share a scrollable dock capped at 45% of the window height so the transcript remains usable.
+
+## Workspace Drawer
+
+The drawer is reserved for secondary workspace inspection:
 
 | Panel | What it shows |
 |---|---|
-| **Todo** | Agent's todo list with phases and status |
-| **Plan** | Plan-mode document (when in plan mode) |
-| **Agents** | Subagent roster: parent/child tree, spawn graph, expandable transcripts |
-| **Queue** | Queued and follow-up messages with drag-to-reorder |
 | **Diff** | File diffs from agent edits |
 | **Files** | Workspace file tree |
 | **Logs** | Sidecar log output (tail) |
