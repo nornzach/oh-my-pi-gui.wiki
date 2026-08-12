@@ -29,6 +29,8 @@ Supported providers include OpenAI, Anthropic, Google, Grok, and 50+ others. Thi
 3. Type a prompt and hit **Enter**
 4. The agent streams its response — text, thinking blocks, and tool calls all render live
 
+The sidebar deliberately separates session types: workspace groups contain only coding-agent tasks, while tool-free chats live in the global **Chats** section. Use `⇧⌘T` or the Chats `+` button to start a chat without attaching it to a project group.
+
 ## 4. Explore the Command Palette
 
 Press `⌘K` to open the command palette. Every omp `/` command is available as a searchable, grouped menu:
@@ -41,7 +43,7 @@ Press `⌘K` to open the command palette. Every omp `/` command is available as 
 
 ## 5. Go Parallel
 
-- Press `⌥T` to spawn a new tab with its own sidecar and session
+- Press `⌘T` to spawn a new agent tab, `⇧⌘T` for a chat tab, or `⌥T` for a worktree tab
 - Each tab runs independently — background tabs keep running while you work elsewhere
 - Optionally bind a tab to a git worktree (`omp/gui/<name>`) so parallel tabs never step on each other's files
 

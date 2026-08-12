@@ -97,6 +97,8 @@ bun run package:mac:arm64    # build DMG
 bun run package:mac:x64      # build Intel DMG
 ```
 
+Publish both ZIP/blockmap update payloads and `latest-mac.yml` with the DMGs; record the exact `nornzach/oh-my-pi` commit used to compile the bundled sidecars in the release notes.
+
 ## Code Conventions
 
 - **No `any` types** — use proper TypeScript types everywhere

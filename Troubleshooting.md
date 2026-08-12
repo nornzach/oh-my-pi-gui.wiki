@@ -87,6 +87,8 @@ If the sidecar still fails, check the log viewer (`⌘J` -> Logs panel) for the 
 2. Restart the app (the session index re-scans on launch)
 3. Check that the session file has a valid 256-byte title slot
 
+If the session is a tool-free chat, look under the global **Chats** section rather than its working directory. Chat files retain a `cwd` for runtime context, but v0.7.5 and later intentionally do not render them inside workspace groups.
+
 ---
 
 ### Stats dashboard shows no data

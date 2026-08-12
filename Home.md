@@ -20,18 +20,19 @@ The TUI and GUI coexist and share the same `~/.omp` config and sessions.
 ## Key Features at a Glance
 
 - **Parallel sessions** — up to 10 tabs, each with its own sidecar and optional git worktree
+- **Agent/chat separation** — tool-free chats live in a global sidebar section; project workspaces contain agent tasks only
 - **Command palette** — every `/` command as a searchable menu (`⌘K`)
 - **Visual tool calls** — bash, edit, read, grep, task rendered live with real diffs
-- **Conversation dock** — todos, plan review, subagents, and queued work stay live between the transcript and composer
+- **Conversation dock** — large Todo and Agents collections stay compact, avoid nested scrollbars, and expand into a focused full-list view
 - **Model & provider management** — OAuth login, model comparison, usage dashboard
 - **Bundled agent** — zero external dependencies, ships its own omp binary
 
 ## Install
 
-Download [**v0.7.3**](https://github.com/nornzach/oh-my-pi-gui/releases/tag/v0.7.3):
+Download [**v0.7.5**](https://github.com/nornzach/oh-my-pi-gui/releases/tag/v0.7.5):
 
-- **Apple Silicon:** [`omp-0.7.3-arm64.dmg`](https://github.com/nornzach/oh-my-pi-gui/releases/download/v0.7.3/omp-0.7.3-arm64.dmg)
-- **Intel:** [`omp-0.7.3.dmg`](https://github.com/nornzach/oh-my-pi-gui/releases/download/v0.7.3/omp-0.7.3.dmg)
+- **Apple Silicon:** [`omp-0.7.5-arm64.dmg`](https://github.com/nornzach/oh-my-pi-gui/releases/download/v0.7.5/omp-0.7.5-arm64.dmg)
+- **Intel:** [`omp-0.7.5.dmg`](https://github.com/nornzach/oh-my-pi-gui/releases/download/v0.7.5/omp-0.7.5.dmg)
 
 Open the `.dmg`, drag **omp** to **Applications**, then **right-click → Open** (the build is unsigned).
 

@@ -104,7 +104,9 @@ contextBridge.exposeInMainWorld("omp", {
 | `lib/` | Event parser, markdown pipeline, diff renderer, theme tokens, keymap |
 | `styles/` | Tailwind config, 95-color theme token system |
 
-`ChatStream` owns the primary vertical composition: virtualized transcript → `WorkspaceDock` → composer. `WorkspaceDock` mounts live Todo, Plan, Agents, and Queue cards; `PanelContainer` is a separate secondary drawer limited to Diff, Files, and Logs.
+`ChatStream` owns the primary vertical composition: virtualized transcript → `WorkspaceDock` → composer. `WorkspaceDock` mounts live Todo, Plan, Agents, and Queue cards, owns their only vertical scroll region, and coordinates focused large-list views through `WorkspaceDockFocus`. `PanelContainer` is a separate secondary drawer limited to Diff, Files, and Logs.
+
+The sidebar applies session kind before grouping. `kind: "chat"` entries go to one global Chats section; all remaining entries are grouped by `cwd` as agent workspaces. This boundary also scopes workspace counts, context actions, and batch deletion.
 
 ## Sidecar Lifecycle
 

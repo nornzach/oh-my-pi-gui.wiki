@@ -12,7 +12,7 @@
 
 ## Session Management
 
-- **Session list** — searchable sidebar with global and per-project history
+- **Separated navigation** — searchable global Chats history plus agent-only workspace groups; workspace counts, delete operations, and “new here” actions never include chats
 - **Session tabs** — up to 10 parallel tabs, each with its own sidecar
 - **Branch & fork** — branch from any message, fork to a new session
 - **Session tree** — visual fork graph showing session lineage
@@ -49,7 +49,7 @@ Live execution state renders between the transcript and composer instead of in a
 | **Agents** | Live roster, list/graph views, labeled tasks, status, and expandable subagent transcripts |
 | **Queue** | Inline queued-message bubbles plus a manager for reorder, remove, clear, and cross-lane moves between steering and follow-up |
 
-Cards self-gate when inactive, collapse independently, and share a scrollable dock capped at 45% of the window height so the transcript remains usable.
+Cards self-gate when inactive, collapse independently, and share one scrollable dock capped at 45% of the window height so the transcript remains usable. Large Todo and Agents collections render bounded summaries that preserve actionable or urgent rows and the newest completed work. “View all” focuses one card, exposes the complete list, reduces sibling cards to headers, and keeps the composer reachable without nested vertical scrollbars.
 
 ## Workspace Drawer
 
