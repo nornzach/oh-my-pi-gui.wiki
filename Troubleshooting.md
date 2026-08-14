@@ -128,6 +128,19 @@ Then resolve conflicts manually and re-run.
 
 ---
 
+### Window opens blank / black on first launch after install
+
+**Cause:** The packaged app can stay on its blank pre-paint background for a while on the very first launch (Spotlight indexing, first-run of the ~128 MB sidecar binary, model-provider discovery timeouts) — and the packaged renderer can be stale if `bun run build` wasn't run right before `package:*`.
+
+**Fix:**
+
+1. Wait up to a minute on the first launch — the UI should paint once the sidecar finishes starting.
+2. If it stays blank, quit and relaunch from `/Applications` (not from inside the mounted DMG).
+3. When packaging yourself, always run `bun run build` immediately before `bun run package:mac:arm64` / `package:mac:x64` — electron-builder only packages `out/`, it never builds it. A stale `out/renderer` produces a package that misses your latest UI changes (looks like an older version).
+4. Renderer diagnostics land in `~/Library/Application Support/@oh-my-pi/omp-gui/logs/gui-runtime.jsonl` — check it after a failed launch.
+
+---
+
 ## Getting Help
 
 - [Report an issue](https://github.com/nornzach/oh-my-pi-gui/issues)

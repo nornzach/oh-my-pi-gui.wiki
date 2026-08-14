@@ -29,10 +29,10 @@ The TUI and GUI coexist and share the same `~/.omp` config and sessions.
 
 ## Install
 
-Download [**v0.7.5**](https://github.com/nornzach/oh-my-pi-gui/releases/tag/v0.7.5):
+Download [**v0.8.0**](https://github.com/nornzach/oh-my-pi-gui/releases/tag/v0.8.0):
 
-- **Apple Silicon:** [`omp-0.7.5-arm64.dmg`](https://github.com/nornzach/oh-my-pi-gui/releases/download/v0.7.5/omp-0.7.5-arm64.dmg)
-- **Intel:** [`omp-0.7.5.dmg`](https://github.com/nornzach/oh-my-pi-gui/releases/download/v0.7.5/omp-0.7.5.dmg)
+- **Apple Silicon:** [`omp-0.8.0-arm64.dmg`](https://github.com/nornzach/oh-my-pi-gui/releases/download/v0.8.0/omp-0.8.0-arm64.dmg)
+- **Intel:** [`omp-0.8.0.dmg`](https://github.com/nornzach/oh-my-pi-gui/releases/download/v0.8.0/omp-0.8.0.dmg)
 
 Open the `.dmg`, drag **omp** to **Applications**, then **right-click → Open** (the build is unsigned).
 

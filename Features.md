@@ -5,6 +5,8 @@
 - **Streaming text** — token-by-token rendering with full Markdown (GFM, syntax-highlighted code, KaTeX math, mermaid diagrams)
 - **Thinking blocks** — collapsible reasoning display, toggle visibility with `⌃T`
 - **Tool cards** — 28+ dedicated renderers for bash, edit, read, grep, glob, task, debug, browser, computer, LSP, GitHub, and more
+- **Conversation navigator** — a stack of anchor buttons along the transcript (timestamp + preview) jumps between turns in long sessions; compacts beyond 32 anchors and collapses into a dense rail beyond 64
+- **Execution groups** — completed reasoning/tool phases collapse to a single-line disclosure; live and failed work auto-opens so current progress and actionable errors are never hidden
 - **Steering** — send a follow-up message mid-stream without aborting
 - **Follow-up queue** — queue messages to run after the current turn completes
 - **Image attachments** — paste or drag images into the composer
@@ -50,6 +52,20 @@ Live execution state renders between the transcript and composer instead of in a
 | **Queue** | Inline queued-message bubbles plus a manager for reorder, remove, clear, and cross-lane moves between steering and follow-up |
 
 Cards self-gate when inactive, collapse independently, and share one scrollable dock capped at 45% of the window height so the transcript remains usable. Large Todo and Agents collections render bounded summaries that preserve actionable or urgent rows and the newest completed work. “View all” focuses one card, exposes the complete list, reduces sibling cards to headers, and keeps the composer reachable without nested vertical scrollbars.
+
+A compact **goal strip** in the dock carries the session's active goal and its controls.
+
+## Context
+
+- **Context usage popover** — the token/context readout (percent + breakdown) lives in a popover anchored to the composer, with an accent-dot indicator on its button
+- **Context report** — per-message token bars for auditing a session's context consumption
+
+## Look & Feel
+
+- One accent family: light mode is warm paper with a teal accent; dark mode is its night version (same hue family, not a separate cobalt palette)
+- Clear surface hierarchy: canvas, sidebar, user bubbles (visible hairline border), and inset code blocks
+- Hover/press states change only color and alpha — layout never shifts on interaction (motion tokens `--omp-motion-fast` / `--omp-motion-med`, lint-enforced)
+- Session switching keeps the old transcript on screen until the new one is ready — no blank flash mid-switch
 
 ## Workspace Drawer
 
