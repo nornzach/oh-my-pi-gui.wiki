@@ -5,6 +5,7 @@
 - **Streaming text** — token-by-token rendering with full Markdown (GFM, syntax-highlighted code, KaTeX math, mermaid diagrams)
 - **Thinking blocks** — collapsible reasoning display, toggle visibility with `⌃T`
 - **Tool cards** — 28+ dedicated renderers for bash, edit, read, grep, glob, task, debug, browser, computer, LSP, GitHub, and more
+- **Native PDF pages** — PDF page screenshots returned by the bundled omp reader render directly inside read-tool cards
 - **Conversation navigator** — a stack of anchor buttons along the transcript (timestamp + preview) jumps between turns in long sessions; compacts beyond 32 anchors and collapses into a dense rail beyond 64
 - **Execution groups** — completed reasoning/tool phases collapse to a single-line disclosure; live and failed work auto-opens so current progress and actionable errors are never hidden
 - **Steering** — send a follow-up message mid-stream without aborting
@@ -16,6 +17,8 @@
 
 - **Separated navigation** — searchable global Chats history plus agent-only workspace groups; workspace counts, delete operations, and “new here” actions never include chats
 - **Session tabs** — up to 10 parallel tabs, each with its own sidecar
+- **Persistent tab workspace** — open-tab order and the active session survive restarts and app replacement; disposable empty startup tabs are removed after real work opens
+- **Recent-first navigation** — sessions and workspace groups move by last use while pinned sessions remain first
 - **Branch & fork** — branch from any message, fork to a new session
 - **Session tree** — visual fork graph showing session lineage
 - **Handoff** — transfer a session to a new window or teammate
@@ -38,6 +41,7 @@
 - **Per-role models** — assign different models to main agent, advisor, and subagents
 - **Model comparison** — side-by-side comparison of models
 - **Provider config** — add/edit/remove providers, OAuth login, API keys
+- **Live provider catalog** — login/logout and provider/model mutations refresh all selectors; custom OpenAI and Anthropic Messages endpoints can discover `/v1/models`
 - **Usage dashboard** — requests, tokens, cost, cache-hit, speed, errors with time ranges and charts
 
 ## Conversation Dock
@@ -48,7 +52,7 @@ Live execution state renders between the transcript and composer instead of in a
 |---|---|
 | **Todo** | Phase progress, status cycling, inline editing, drag reorder, and read-only change snapshots preserved in the transcript |
 | **Plan** | Rendered steps or raw Markdown, approval, per-step feedback, refresh, and plan-mode controls |
-| **Agents** | Live roster, list/graph views, labeled tasks, status, and expandable subagent transcripts |
+| **Agents** | Live roster, list/graph views, labeled tasks, status, stale/no-active-turn warnings, cancellation, and expandable subagent transcripts |
 | **Queue** | Inline queued-message bubbles plus a manager for reorder, remove, clear, and cross-lane moves between steering and follow-up |
 
 Cards self-gate when inactive, collapse independently, and share one scrollable dock capped at 45% of the window height so the transcript remains usable. Large Todo and Agents collections render bounded summaries that preserve actionable or urgent rows and the newest completed work. “View all” focuses one card, exposes the complete list, reduces sibling cards to headers, and keeps the composer reachable without nested vertical scrollbars.

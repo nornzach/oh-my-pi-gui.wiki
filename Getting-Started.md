@@ -20,7 +20,7 @@ Open the `.dmg` and drag **omp** into **Applications**.
 3. Navigate to **Providers**
 4. Sign in via **OAuth** (browser flow) or paste an **API key**
 
-Supported providers include OpenAI, Anthropic, Google, Grok, and 50+ others. Third-party providers can be added via API endpoint.
+Supported providers include OpenAI, Anthropic, Google, Grok, and 50+ others. Third-party OpenAI or Anthropic Messages providers can be added by API endpoint and can discover their model list from the upstream `/v1/models` endpoint.
 
 ## 3. Start Your First Session
 

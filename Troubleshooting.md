@@ -110,6 +110,19 @@ If the session is a tool-free chat, look under the global **Chats** section rath
 
 ---
 
+### Provider or model selectors look stale
+
+**Cause:** The upstream `/v1/models` request may still be running, or the provider rejected model discovery.
+
+**Fix:**
+1. Open **Settings → Providers** and use refresh; explicit refresh bypasses the model cache.
+2. Check the provider row for the upstream discovery error.
+3. Verify the provider base URL, API key, and `/v1/models` compatibility.
+
+Login, logout, and provider/model add, edit, or delete actions refresh every selector automatically in v0.8.1 and later.
+
+---
+
 ### Syncing the monorepo with upstream
 
 Run from the monorepo root:
