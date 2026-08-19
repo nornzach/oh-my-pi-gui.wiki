@@ -20,12 +20,12 @@ Open the `.dmg` and drag **omp** into **Applications**.
 3. Navigate to **Providers**
 4. Sign in via **OAuth** (browser flow) or paste an **API key**
 
-Supported providers include OpenAI, Anthropic, Google, Grok, and 50+ others. Third-party OpenAI or Anthropic Messages providers can be added by API endpoint and can discover their model list from the upstream `/v1/models` endpoint.
+Supported providers include OpenAI, Anthropic, Google, Grok, and 50+ others. Third-party OpenAI or Anthropic Messages providers can be added by API endpoint. Upstream `/v1/models` discovery is opt-in: leave it disabled for manual model lists, or enable it when you want to import the provider's catalog.
 
 ## 3. Start Your First Session
 
-1. Press `⌘N` to create a new session
-2. Pick a workspace directory (the project you want the agent to work in)
+1. Choose **Code** for a project workspace or **Work** for the GUI-managed default workspace
+2. Press `⌘N` to create a new agent; Code asks for a project directory, while Work starts immediately
 3. Type a prompt and hit **Enter**
 4. The agent streams its response — text, thinking blocks, and tool calls all render live
 

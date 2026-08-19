@@ -7,7 +7,7 @@
 - **Tool cards** — 28+ dedicated renderers for bash, edit, read, grep, glob, task, debug, browser, computer, LSP, GitHub, and more
 - **Native PDF pages** — PDF page screenshots returned by the bundled omp reader render directly inside read-tool cards
 - **Conversation navigator** — a stack of anchor buttons along the transcript (timestamp + preview) jumps between turns in long sessions; compacts beyond 32 anchors and collapses into a dense rail beyond 64
-- **Execution groups** — completed reasoning/tool phases collapse to a single-line disclosure; live and failed work auto-opens so current progress and actionable errors are never hidden
+- **Execution groups** — reasoning/tool phases collapse to a single-line disclosure and preserve the user's explicit open/closed state across streaming and finalization
 - **Steering** — send a follow-up message mid-stream without aborting
 - **Follow-up queue** — queue messages to run after the current turn completes
 - **Image attachments** — paste or drag images into the composer
@@ -15,7 +15,7 @@
 
 ## Session Management
 
-- **Separated navigation** — searchable global Chats history plus agent-only workspace groups; workspace counts, delete operations, and “new here” actions never include chats
+- **Code / Work navigation** — Code groups project-bound agents by workspace; Work uses a GUI-managed default workspace with no folder picker; searchable tool-free Chats remain separate
 - **Session tabs** — up to 10 parallel tabs, each with its own sidecar
 - **Persistent tab workspace** — open-tab order and the active session survive restarts and app replacement; disposable empty startup tabs are removed after real work opens
 - **Recent-first navigation** — sessions and workspace groups move by last use while pinned sessions remain first
@@ -41,7 +41,7 @@
 - **Per-role models** — assign different models to main agent, advisor, and subagents
 - **Model comparison** — side-by-side comparison of models
 - **Provider config** — add/edit/remove providers, OAuth login, API keys
-- **Live provider catalog** — login/logout and provider/model mutations refresh all selectors; custom OpenAI and Anthropic Messages endpoints can discover `/v1/models`
+- **Live provider catalog** — login/logout and provider/model mutations refresh all selectors; custom OpenAI and Anthropic Messages endpoints discover `/v1/models` only when explicitly enabled
 - **Usage dashboard** — requests, tokens, cost, cache-hit, speed, errors with time ranges and charts
 
 ## Conversation Dock
@@ -61,8 +61,9 @@ A compact **goal strip** in the dock carries the session's active goal and its c
 
 ## Context
 
-- **Context usage popover** — the token/context readout (percent + breakdown) lives in a popover anchored to the composer, with an accent-dot indicator on its button
+- **Context usage popover** — the composer shows used/available tokens in real time; the popover adds percentage, category breakdown, and explicit used/remaining totals
 - **Context report** — per-message token bars for auditing a session's context consumption
+- **Session metrics** — the title bar shows total tokens, cost, cache-hit rate, and actual execution time for the active session
 
 ## Look & Feel
 
@@ -78,7 +79,7 @@ The drawer is reserved for secondary workspace inspection:
 | Panel | What it shows |
 |---|---|
 | **Diff** | File diffs from agent edits |
-| **Files** | Workspace file tree |
+| **Files** | Workspace file tree plus in-drawer Markdown and text previews for local response links |
 | **Logs** | Sidecar log output (tail) |
 
 ## Command Palette (`⌘K`)

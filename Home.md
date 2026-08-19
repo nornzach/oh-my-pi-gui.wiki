@@ -28,20 +28,20 @@ The TUI and GUI coexist and share the same `~/.omp` config and sessions.
 - **Model & provider management** — OAuth login, live OpenAI/Anthropic-compatible model discovery, model comparison, usage dashboard
 - **Bundled agent** — zero external dependencies, ships its own omp binary
 
-## What's New in v0.8.1
+## What's New in v0.8.3
 
-- Provider login/logout and custom provider/model changes refresh every model selector automatically.
-- Custom OpenAI and Anthropic Messages providers can discover upstream models from `/v1/models`.
-- Tabs and the active session persist across restarts and upgrades; workspaces and sessions sort by recent use.
-- Tool history is quieter, completed work collapses automatically, and duplicate loading animations are removed.
-- The bundled omp 17.3.5 sidecar adds native PDF page rendering, improved retries, current model metadata, and stale Agent Hub activity detection.
+- **Code** keeps project-bound agents grouped by workspace; **Work** starts full agents in a GUI-managed default workspace without a folder picker, while tool-free Chats remain available separately.
+- The active session header shows live tokens, cost, cache-hit rate, and actual execution time; context usage shows used and remaining capacity.
+- Local Markdown, SQL, and text links open directly in the resizable Files drawer.
+- Custom provider model discovery is opt-in, so saving one manual model no longer imports hundreds of upstream models unexpectedly.
+- Execution disclosures preserve the user's open/closed choice, wide rows click reliably, and the bundled sidecar is upgraded to omp 17.3.8.
 
 ## Install
 
-Download [**v0.8.1**](https://github.com/nornzach/oh-my-pi-gui/releases/tag/v0.8.1):
+Download [**v0.8.3**](https://github.com/nornzach/oh-my-pi-gui/releases/tag/v0.8.3):
 
-- **Apple Silicon:** [`omp-0.8.1-arm64.dmg`](https://github.com/nornzach/oh-my-pi-gui/releases/download/v0.8.1/omp-0.8.1-arm64.dmg)
-- **Intel:** [`omp-0.8.1.dmg`](https://github.com/nornzach/oh-my-pi-gui/releases/download/v0.8.1/omp-0.8.1.dmg)
+- **Apple Silicon:** [`omp-0.8.3-arm64.dmg`](https://github.com/nornzach/oh-my-pi-gui/releases/download/v0.8.3/omp-0.8.3-arm64.dmg)
+- **Intel:** [`omp-0.8.3.dmg`](https://github.com/nornzach/oh-my-pi-gui/releases/download/v0.8.3/omp-0.8.3.dmg)
 
 Open the `.dmg`, drag **omp** to **Applications**, then **right-click → Open** (the build is unsigned).
 
