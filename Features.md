@@ -11,6 +11,7 @@
 - **Steering** — send a follow-up message mid-stream without aborting
 - **Follow-up queue** — queue messages to run after the current turn completes
 - **Image attachments** — paste or drag images into the composer
+- **Native writing assistance** — editable surfaces use platform spelling, autocorrect, sentence capitalization, and replacement suggestions
 - **Interrupt mode** — choose between "immediate" (abort on new input) or "wait" (queue)
 
 ## Session Management
@@ -19,7 +20,8 @@
 - **Session tabs** — up to 10 parallel tabs, each with its own sidecar
 - **Persistent tab workspace** — open-tab order and the active session survive restarts and app replacement; disposable empty startup tabs are removed after real work opens
 - **Recent-first navigation** — sessions and workspace groups move by last use while pinned sessions remain first
-- **Branch & fork** — branch from any message, fork to a new session
+- **Shared session pins** — GUI pinning stays synchronized with the bundled agent without losing concurrent changes from another window or the CLI
+- **Branch & fork** — branch inside the current session, or copy the conversation through any user or assistant turn into an independent session opened in a new tab
 - **Session tree** — visual fork graph showing session lineage
 - **Handoff** — transfer a session to a new window or teammate
 - **Export** — export session as HTML
@@ -43,6 +45,7 @@
 - **Provider config** — add/edit/remove providers, OAuth login, API keys
 - **Live provider catalog** — login/logout and provider/model mutations refresh all selectors; custom OpenAI and Anthropic Messages endpoints discover `/v1/models` only when explicitly enabled
 - **Usage dashboard** — requests, tokens, cost, cache-hit, speed, errors with time ranges and charts
+- **Model benchmark** — run the bundled omp TTFT, prefill, and decode benchmark from a native results table
 
 ## Conversation Dock
 
@@ -51,7 +54,7 @@ Live execution state renders between the transcript and composer instead of in a
 | Card | What it supports |
 |---|---|
 | **Todo** | Phase progress, status cycling, inline editing, drag reorder, and read-only change snapshots preserved in the transcript |
-| **Plan** | Rendered steps or raw Markdown, approval, per-step feedback, refresh, and plan-mode controls |
+| **Plan** | Rendered steps or raw Markdown, approval, save-only review with suggested topic filenames, per-step feedback, refresh, and plan-mode controls |
 | **Agents** | Live roster, list/graph views, labeled tasks, status, stale/no-active-turn warnings, cancellation, and expandable subagent transcripts |
 | **Queue** | Inline queued-message bubbles plus a manager for reorder, remove, clear, and cross-lane moves between steering and follow-up |
 

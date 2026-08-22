@@ -28,21 +28,21 @@ The TUI and GUI coexist and share the same `~/.omp` config and sessions.
 - **Model & provider management** — OAuth login, live OpenAI/Anthropic-compatible model discovery, model comparison, usage dashboard
 - **Bundled agent** — zero external dependencies, ships its own omp binary
 
-## What's New in v0.9.0
+## What's New in v0.9.1
 
-- **Plugin marketplace** — browse community plugins with author/license/category/tags metadata and clickable repository/homepage links; installs ask for confirmation before granting local execution rights, and executable plugin changes restart their originating tab (when idle, or right after the running turn) before state refreshes.
-- **Declarative plugin themes** — plugins can ship a `gui.theme` token map; validated against the transcript palette and layered over the active theme, with the agent theme winning conflicts.
-- **Activation-safe agent upgrades** — the bundled sidecar (omp 17.4.0 + marketplace RPC features) reports restart-required verdicts computed from the installed-plugin runtime snapshot, so enable/disable/features changes never leave the GUI showing stale state.
-- **No more white flash on launch** — a pre-paint script applies the saved color scheme before first render; dark-theme users boot straight into dark.
-- **`/compact` reliability** — manual compaction now runs on the long-running channel instead of falsely failing after the prompt RPC's 8-second timeout.
-- **IME-safe Escape** — pressing Escape mid-CJK-composition dismisses the IME instead of aborting the running turn.
+- **Branch to a new tab** — copy the conversation through any user or assistant turn into an independent session opened in the current window, without changing the source session.
+- **Plan save-only review** — approve and save reviewed Markdown under a suggested topic filename without starting execution; cancelled or failed fresh-session transitions report honestly.
+- **Model benchmark** — run the bundled omp TTFT, prefill, and decode benchmark from a native results table.
+- **Native writing assistance** — the composer and expanded editor now use platform spelling, autocorrect, sentence capitalization, and replacement suggestions.
+- **Shared session pins** — GUI pin changes stay synchronized with the bundled agent without clobbering concurrent updates from another window or the CLI.
+- **omp 18.0.0 sidecar** — the bundled agent includes the current upstream runtime plus plan-save, thinking-only context shake, entry-id branching, and race-safe session pins.
 
 ## Install
 
-Download [**v0.9.0**](https://github.com/nornzach/oh-my-pi-gui/releases/tag/v0.9.0):
+Download [**v0.9.1**](https://github.com/nornzach/oh-my-pi-gui/releases/tag/v0.9.1):
 
-- **Apple Silicon:** [`omp-0.9.0-arm64.dmg`](https://github.com/nornzach/oh-my-pi-gui/releases/download/v0.9.0/omp-0.9.0-arm64.dmg)
-- **Intel:** [`omp-0.9.0.dmg`](https://github.com/nornzach/oh-my-pi-gui/releases/download/v0.9.0/omp-0.9.0.dmg)
+- **Apple Silicon:** [`omp-0.9.1-arm64.dmg`](https://github.com/nornzach/oh-my-pi-gui/releases/download/v0.9.1/omp-0.9.1-arm64.dmg)
+- **Intel:** [`omp-0.9.1.dmg`](https://github.com/nornzach/oh-my-pi-gui/releases/download/v0.9.1/omp-0.9.1.dmg)
 
 Open the `.dmg`, drag **omp** to **Applications**, then **right-click → Open** (the build is unsigned).
 
