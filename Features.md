@@ -96,7 +96,8 @@ Every omp slash command is available as a grouped, searchable menu:
 - **MCP servers** — add (stdio/http/sse), test connection, manage auth
 - **Security Center** — scan results, findings, dispositions
 - **SSH hosts** — manage host configs, test connections
-- **Plugins & marketplaces** — install, configure, update from community sources
+- **Plugins & marketplaces** — browse community plugin catalogs (author/license/category/tags, clickable repository/homepage links), install with confirmation before local execution rights are granted, configure plugin features, and manage versions; executable plugin changes restart the originating tab when idle (or right after the running turn) and verify before refreshing
+- **Declarative plugin themes** — plugins can ship a `gui.theme` token map; tokens are validated against the transcript palette and layered over the active theme, with the agent theme winning conflicts
 
 ## Auto-Update
 

@@ -28,20 +28,21 @@ The TUI and GUI coexist and share the same `~/.omp` config and sessions.
 - **Model & provider management** — OAuth login, live OpenAI/Anthropic-compatible model discovery, model comparison, usage dashboard
 - **Bundled agent** — zero external dependencies, ships its own omp binary
 
-## What's New in v0.8.3
+## What's New in v0.9.0
 
-- **Code** keeps project-bound agents grouped by workspace; **Work** starts full agents in a GUI-managed default workspace without a folder picker, while tool-free Chats remain available separately.
-- The active session header shows live tokens, cost, cache-hit rate, and actual execution time; context usage shows used and remaining capacity.
-- Local Markdown, SQL, and text links open directly in the resizable Files drawer.
-- Custom provider model discovery is opt-in, so saving one manual model no longer imports hundreds of upstream models unexpectedly.
-- Execution disclosures preserve the user's open/closed choice, wide rows click reliably, and the bundled sidecar is upgraded to omp 17.3.8.
+- **Plugin marketplace** — browse community plugins with author/license/category/tags metadata and clickable repository/homepage links; installs ask for confirmation before granting local execution rights, and executable plugin changes restart their originating tab (when idle, or right after the running turn) before state refreshes.
+- **Declarative plugin themes** — plugins can ship a `gui.theme` token map; validated against the transcript palette and layered over the active theme, with the agent theme winning conflicts.
+- **Activation-safe agent upgrades** — the bundled sidecar (omp 17.4.0 + marketplace RPC features) reports restart-required verdicts computed from the installed-plugin runtime snapshot, so enable/disable/features changes never leave the GUI showing stale state.
+- **No more white flash on launch** — a pre-paint script applies the saved color scheme before first render; dark-theme users boot straight into dark.
+- **`/compact` reliability** — manual compaction now runs on the long-running channel instead of falsely failing after the prompt RPC's 8-second timeout.
+- **IME-safe Escape** — pressing Escape mid-CJK-composition dismisses the IME instead of aborting the running turn.
 
 ## Install
 
-Download [**v0.8.3**](https://github.com/nornzach/oh-my-pi-gui/releases/tag/v0.8.3):
+Download [**v0.9.0**](https://github.com/nornzach/oh-my-pi-gui/releases/tag/v0.9.0):
 
-- **Apple Silicon:** [`omp-0.8.3-arm64.dmg`](https://github.com/nornzach/oh-my-pi-gui/releases/download/v0.8.3/omp-0.8.3-arm64.dmg)
-- **Intel:** [`omp-0.8.3.dmg`](https://github.com/nornzach/oh-my-pi-gui/releases/download/v0.8.3/omp-0.8.3.dmg)
+- **Apple Silicon:** [`omp-0.9.0-arm64.dmg`](https://github.com/nornzach/oh-my-pi-gui/releases/download/v0.9.0/omp-0.9.0-arm64.dmg)
+- **Intel:** [`omp-0.9.0.dmg`](https://github.com/nornzach/oh-my-pi-gui/releases/download/v0.9.0/omp-0.9.0.dmg)
 
 Open the `.dmg`, drag **omp** to **Applications**, then **right-click → Open** (the build is unsigned).
 
