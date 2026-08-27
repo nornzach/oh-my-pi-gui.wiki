@@ -45,6 +45,7 @@ Press `⌘K` to open the command palette. Every omp `/` command is available as 
 
 - Press `⌘T` to spawn a new agent tab, `⇧⌘T` for a chat tab, or `⌥T` for a worktree tab
 - Each tab runs independently — background tabs keep running while you work elsewhere
+- Drag a tab into the workspace, or right-click it and choose a split direction, to keep two isolated sessions visible side by side or stacked
 - Optionally bind a tab to a git worktree (`omp/gui/<name>`) so parallel tabs never step on each other's files
 
 ## Next Steps

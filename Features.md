@@ -18,6 +18,7 @@
 
 - **Code / Work navigation** — Code groups project-bound agents by workspace; Work uses a GUI-managed default workspace with no folder picker; searchable tool-free Chats remain separate
 - **Session tabs** — up to 10 parallel tabs, each with its own sidecar
+- **Two-session split view** — drag a tab into the workspace or use its context menu to render two isolated sessions side by side or stacked, with a resizable keyboard-accessible divider
 - **Persistent tab workspace** — open-tab order and the active session survive restarts and app replacement; disposable empty startup tabs are removed after real work opens
 - **Recent-first navigation** — sessions and workspace groups move by last use while pinned sessions remain first
 - **Shared session pins** — GUI pinning stays synchronized with the bundled agent without losing concurrent changes from another window or the CLI
@@ -29,6 +30,8 @@
 
 ## Parallel Sessions & Worktrees
 
+- At most two sessions can be visible together; both keep their own transcript, composer, streaming state, and RPC channel
+- Split layouts support left/right and top/bottom placement and are restored with the tab workspace
 - Each tab can optionally run in its own git worktree
 - Worktrees are created at `~/.omp/wt/gui-<name>-<hash7>` on branch `omp/gui/<name>`
 - Background tabs keep executing autonomously with status indicators
