@@ -29,21 +29,21 @@ The TUI and GUI coexist and share the same `~/.omp` config and sessions.
 - **Model & provider management** — OAuth login, live OpenAI/Anthropic-compatible model discovery, model comparison, usage dashboard
 - **Bundled agent** — zero external dependencies, ships its own omp binary
 
-## What's New in v0.9.2
+## What's New in v0.9.3
 
-- **Two-session split view** — run two isolated sessions side by side or stacked with drag-and-drop, tab context-menu actions, a resizable divider, and restored layout.
-- **Stable completed turns** — final transcript hydration no longer duplicates the conversation that just finished streaming.
-- **Cleaner recovery** — a new user turn clears stale interruption or network error boxes while preserving partial output.
-- **Provider escape hatch** — cancelling a provider edit exits the configuration flow instead of reopening it.
-- **In-place Todo progress** — status changes update one history row instead of stacking repeated progress snapshots.
-- **omp 18.0.6 sidecar** — the bundled agent includes current provider, browser, task, streaming, TUI, and runtime fixes.
+- **Exactly-once work conversations** — live turns hand off to persisted transcript entries by ID, eliminating duplicate or disappearing prompts and replies.
+- **Immediate prompt feedback** — messages appear locally before a slow RPC settles, then reconcile without a second bubble.
+- **Clearer navigation** — workspace folders, chat icons, nested task alignment, and stronger active states make large sidebars easier to scan.
+- **Reliable dialogs and themes** — Escape works after IME composition, and session accent overlays survive global theme changes.
+- **Sharpshooter controls** — configure project decision memory model, consolidation interval, and context injection limit from Settings.
+- **omp 18.0.11 sidecar** — the bundled agent includes current provider compatibility, model discovery, Anthropic context management, and z.ai OAuth fixes.
 
 ## Install
 
-Download [**v0.9.2**](https://github.com/nornzach/oh-my-pi-gui/releases/tag/v0.9.2):
+Download [**v0.9.3**](https://github.com/nornzach/oh-my-pi-gui/releases/tag/v0.9.3):
 
-- **Apple Silicon:** [`omp-0.9.2-arm64.dmg`](https://github.com/nornzach/oh-my-pi-gui/releases/download/v0.9.2/omp-0.9.2-arm64.dmg)
-- **Intel:** [`omp-0.9.2.dmg`](https://github.com/nornzach/oh-my-pi-gui/releases/download/v0.9.2/omp-0.9.2.dmg)
+- **Apple Silicon:** [`omp-0.9.3-arm64.dmg`](https://github.com/nornzach/oh-my-pi-gui/releases/download/v0.9.3/omp-0.9.3-arm64.dmg)
+- **Intel:** [`omp-0.9.3.dmg`](https://github.com/nornzach/oh-my-pi-gui/releases/download/v0.9.3/omp-0.9.3.dmg)
 
 Open the `.dmg`, drag **omp** to **Applications**, then **right-click → Open** (the build is ad-hoc signed but not notarized).
 
