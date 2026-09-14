@@ -86,6 +86,8 @@ bun run gen:settings-schema  # Generate settings schema
 
 ## Release Checklist
 
+The v0.9.6 release bundles omp 18.1.20 from monorepo commit `9b2a43514bfcfc0b9607ac9ac160115aec897f06`.
+
 Before cutting a release:
 
 ```bash

@@ -2,7 +2,7 @@
 
 ## 1. Install
 
-Download the latest release from [GitHub Releases](https://github.com/nornzach/oh-my-pi-gui/releases):
+Download [v0.9.6](https://github.com/nornzach/oh-my-pi-gui/releases/tag/v0.9.6) from GitHub Releases:
 
 | Architecture | File |
 |---|---|
