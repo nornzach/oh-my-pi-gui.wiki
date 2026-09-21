@@ -24,23 +24,28 @@ The TUI and GUI coexist and share the same `~/.omp` config and sessions.
 - **Persistent workspace** — open tabs, the active session, and recent-first sidebar order survive restarts and app upgrades
 - **Agent/chat separation** — tool-free chats live in a global sidebar section; project workspaces contain agent tasks only
 - **Command palette** — every `/` command as a searchable menu (`⌘K`)
-- **Visual tool calls** — bash, edit, read, grep, task rendered live with real diffs
+- **Visual tool calls** — bash, edit, read, grep, find, task rendered live with real diffs
+- **Semantic find** — the `find` tool's ranked hits, verified passages and coverage render natively
+- **Model delegation** — tag a model with `^provider/model`; delegations show as chips on your messages
+- **Model roles** — assign chat and specialist roles (image, web, speech, dictation, judge) with backend-filtered candidates
 - **Conversation dock** — large Todo and Agents collections stay compact, avoid nested scrollbars, and expand into a focused full-list view
 - **Model & provider management** — OAuth login, live OpenAI/Anthropic-compatible model discovery, model comparison, usage dashboard
 - **Bundled agent** — zero external dependencies, ships its own omp binary
 
-## What's New in v0.9.6
+## What's New in v0.9.7
 
-- **omp 18.1.20 sidecar** — the bundled agent includes the latest upstream provider, collaboration, speculative execution, and tool interaction updates.
-- **More reliable model switching** — slow switches have more time to finish, and connection failures are surfaced in the GUI.
-- **Clearer quota and math rendering** — known usage percentages remain visible when quota units are unspecified, and TeX formulas render correctly while streaming and in restored history.
+- **omp 18.2.7 sidecar** — semantic `find` search, `^model` delegation, configurable specialist model roles, batch evaluation/judgment, and `omp stream` livestreaming in the bundled Core.
+- **Rebuilt Model Roles window** — backend-filtered eligible models grouped by kind, split into chat and specialized sections, hidden roles omitted.
+- **Delegation chips** — models tagged with `^` render as chips on your message in the transcript.
+- **Full Chinese coverage** for Core settings and options newly added upstream.
+- **Stats dashboard recovery** — no more dead-end "stats unavailable" error while the bundled stats server finishes its first-time re-index; it now stays loading and recovers on its own.
 
 ## Install
 
-Download [**v0.9.6**](https://github.com/nornzach/oh-my-pi-gui/releases/tag/v0.9.6):
+Download [**v0.9.7**](https://github.com/nornzach/oh-my-pi-gui/releases/tag/v0.9.7):
 
-- **Apple Silicon:** [`omp-0.9.6-arm64.dmg`](https://github.com/nornzach/oh-my-pi-gui/releases/download/v0.9.6/omp-0.9.6-arm64.dmg)
-- **Intel:** [`omp-0.9.6.dmg`](https://github.com/nornzach/oh-my-pi-gui/releases/download/v0.9.6/omp-0.9.6.dmg)
+- **Apple Silicon:** [`omp-0.9.7-arm64.dmg`](https://github.com/nornzach/oh-my-pi-gui/releases/download/v0.9.7/omp-0.9.7-arm64.dmg)
+- **Intel:** [`omp-0.9.7.dmg`](https://github.com/nornzach/oh-my-pi-gui/releases/download/v0.9.7/omp-0.9.7.dmg)
 
 Open the `.dmg`, drag **omp** to **Applications**, then **right-click → Open** (the build is ad-hoc signed but not notarized).
 
