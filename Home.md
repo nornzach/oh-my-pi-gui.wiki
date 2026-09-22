@@ -32,20 +32,9 @@ The TUI and GUI coexist and share the same `~/.omp` config and sessions.
 - **Model & provider management** — OAuth login, live OpenAI/Anthropic-compatible model discovery, model comparison, usage dashboard
 - **Bundled agent** — zero external dependencies, ships its own omp binary
 
-## What's New in v0.9.7
-
-- **omp 18.2.7 sidecar** — semantic `find` search, `^model` delegation, configurable specialist model roles, batch evaluation/judgment, and `omp stream` livestreaming in the bundled Core.
-- **Rebuilt Model Roles window** — backend-filtered eligible models grouped by kind, split into chat and specialized sections, hidden roles omitted.
-- **Delegation chips** — models tagged with `^` render as chips on your message in the transcript.
-- **Full Chinese coverage** for Core settings and options newly added upstream.
-- **Stats dashboard recovery** — no more dead-end "stats unavailable" error while the bundled stats server finishes its first-time re-index; it now stays loading and recovers on its own.
-
 ## Install
 
-Download [**v0.9.7**](https://github.com/nornzach/oh-my-pi-gui/releases/tag/v0.9.7):
-
-- **Apple Silicon:** [`omp-0.9.7-arm64.dmg`](https://github.com/nornzach/oh-my-pi-gui/releases/download/v0.9.7/omp-0.9.7-arm64.dmg)
-- **Intel:** [`omp-0.9.7.dmg`](https://github.com/nornzach/oh-my-pi-gui/releases/download/v0.9.7/omp-0.9.7.dmg)
+Grab the `.dmg` for your Mac from [GitHub Releases](https://github.com/nornzach/oh-my-pi-gui/releases/latest) — every release ships both an Apple Silicon and an Intel build, and the release notes carry the changelog. The wiki deliberately does not mirror versions or download links; [Releases](https://github.com/nornzach/oh-my-pi-gui/releases) is the only place that is ever right.
 
 Open the `.dmg`, drag **omp** to **Applications**, then **right-click → Open** (the build is ad-hoc signed but not notarized).
 

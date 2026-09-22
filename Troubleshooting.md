@@ -4,7 +4,7 @@
 
 ### `Built-in omp not found` at startup
 
-**Cause:** No `resources/omp` binary in the clone (it's gitignored, ~120 MB).
+**Cause:** No `resources/omp` binary in the clone (it's gitignored, ~200 MB).
 
 **Fix:** Run `bun run build:omp` (requires the monorepo nested-checkout layout), or drop in a prebuilt sidecar binary at `resources/omp`.
 
@@ -59,7 +59,7 @@ bun --cwd=packages/natives run build
 
 ### macOS blocks first launch
 
-**Cause:** The build is unsigned.
+**Cause:** The build is ad-hoc signed but not notarized, so Gatekeeper flags it.
 
 **Fix:** Right-click the app -> **Open**, or go to *System Settings -> Privacy & Security -> Open Anyway*.
 
@@ -87,7 +87,7 @@ If the sidecar still fails, check the log viewer (`⌘J` -> Logs panel) for the 
 2. Restart the app (the session index re-scans on launch)
 3. Check that the session file has a valid 256-byte title slot
 
-If the session is a tool-free chat, look under the global **Chats** section rather than its working directory. Chat files retain a `cwd` for runtime context, but v0.7.5 and later intentionally do not render them inside workspace groups.
+If the session is a tool-free chat, look under the global **Chats** section rather than its working directory. Chat files retain a `cwd` for runtime context, but they are deliberately not rendered inside workspace groups.
 
 ---
 
@@ -119,7 +119,7 @@ If the session is a tool-free chat, look under the global **Chats** section rath
 2. Check the provider row for the upstream discovery error.
 3. Verify the provider base URL, API key, and `/v1/models` compatibility.
 
-Login, logout, and provider/model add, edit, or delete actions refresh every selector automatically in v0.8.1 and later.
+Login, logout, and provider/model add, edit, or delete actions refresh every selector automatically.
 
 ---
 
@@ -143,14 +143,14 @@ Then resolve conflicts manually and re-run.
 
 ### Window opens blank / black on first launch after install
 
-**Cause:** The packaged app can stay on its blank pre-paint background for a while on the very first launch (Spotlight indexing, first-run of the ~128 MB sidecar binary, model-provider discovery timeouts) — and the packaged renderer can be stale if `bun run build` wasn't run right before `package:*`.
+**Cause:** The packaged app can stay on its blank pre-paint background for a while on the very first launch (Spotlight indexing, first-run of the ~200 MB sidecar binary, model-provider discovery timeouts) — and the packaged renderer can be stale if `bun run build` wasn't run right before `package:*`.
 
 **Fix:**
 
 1. Wait up to a minute on the first launch — the UI should paint once the sidecar finishes starting.
 2. If it stays blank, quit and relaunch from `/Applications` (not from inside the mounted DMG).
 3. When packaging yourself, always run `bun run build` immediately before `bun run package:mac:arm64` / `package:mac:x64` — electron-builder only packages `out/`, it never builds it. A stale `out/renderer` produces a package that misses your latest UI changes (looks like an older version).
-4. Renderer diagnostics land in `~/Library/Application Support/@oh-my-pi/omp-gui/logs/gui-runtime.jsonl` — check it after a failed launch.
+4. Renderer diagnostics land in `~/Library/Application Support/omp/logs/gui-runtime.jsonl` — check it after a failed launch.
 
 ---
 

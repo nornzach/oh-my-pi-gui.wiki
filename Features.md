@@ -4,9 +4,9 @@
 
 - **Streaming text** — token-by-token rendering with full Markdown (GFM, syntax-highlighted code, KaTeX math, mermaid diagrams)
 - **Thinking blocks** — collapsible reasoning display, toggle visibility with `⌃T`
-- **Tool cards** — 28+ dedicated renderers for bash, edit, read, grep, glob, task, debug, browser, computer, LSP, GitHub, and more
+- **Tool cards** — dedicated renderers for bash, edit, read, grep, glob, find, task, debug, browser, computer, LSP, GitHub, and more
 - **Native PDF pages** — PDF page screenshots returned by the bundled omp reader render directly inside read-tool cards
-- **Conversation navigator** — a stack of anchor buttons along the transcript (timestamp + preview) jumps between turns in long sessions; compacts beyond 32 anchors and collapses into a dense rail beyond 64
+- **Conversation navigator** — a stack of anchor buttons along the transcript (timestamp + preview) jumps between turns in long sessions; past 32 anchors it switches to a denser list, past 64 it compacts further
 - **Execution groups** — reasoning/tool phases collapse to a single-line disclosure and preserve the user's explicit open/closed state across streaming and finalization
 - **Steering** — send a follow-up message mid-stream without aborting
 - **Follow-up queue** — queue messages to run after the current turn completes
@@ -61,7 +61,7 @@ Live execution state renders between the transcript and composer instead of in a
 | **Agents** | Live roster, list/graph views, labeled tasks, status, stale/no-active-turn warnings, cancellation, and expandable subagent transcripts |
 | **Queue** | Inline queued-message bubbles plus a manager for reorder, remove, clear, and cross-lane moves between steering and follow-up |
 
-Cards self-gate when inactive, collapse independently, and share one scrollable dock capped at 45% of the window height so the transcript remains usable. Large Todo and Agents collections render bounded summaries that preserve actionable or urgent rows and the newest completed work. “View all” focuses one card, exposes the complete list, reduces sibling cards to headers, and keeps the composer reachable without nested vertical scrollbars.
+Cards self-gate when inactive, collapse independently, and share one scrollable dock kept well below half the window so the transcript stays usable; focusing a card gives it more room, and the divider is draggable. Large Todo and Agents collections render bounded summaries that preserve actionable or urgent rows and the newest completed work. “View all” focuses one card, exposes the complete list, reduces sibling cards to headers, and keeps the composer reachable without nested vertical scrollbars.
 
 A compact **goal strip** in the dock carries the session's active goal and its controls.
 
@@ -107,15 +107,15 @@ Every omp slash command is available as a grouped, searchable menu:
 
 ## Auto-Update
 
-- Checks for new GitHub Releases on launch
+- Checks GitHub Releases shortly after launch, then every few hours
 - Per-version dismissal (won't nag about a version you skipped)
-- User-initiated download with live progress bar
-- Quit-and-install when ready
+- Download stays user-initiated and reports live progress
+- Two install paths: certificate-signed builds stage the update and quit-and-install; ad-hoc-signed builds — which is what this repo publishes — fetch the architecture-matched DMG, verify its SHA-512 against the release metadata, and hand the replacement to Finder
 
 ## Crash Recovery
 
 - Renderer crashes auto-recover with rate limiting
-- Runtime errors logged to bounded JSONL at `~/Library/Application Support/@oh-my-pi/omp-gui/logs/gui-runtime.jsonl`
+- Runtime errors logged to bounded JSONL at `~/Library/Application Support/omp/logs/gui-runtime.jsonl`
 - Replacing app resources triggers clean relaunch (no white screen)
 
 ## Proxy Support

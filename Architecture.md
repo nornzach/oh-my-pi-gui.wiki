@@ -9,11 +9,11 @@
 │  ┌────────────────┐  ┌────────────────┐  ┌────────────────────┐  │
 │  │ SidecarManager │  │ SessionIndex   │  │ StatsClient        │  │
 │  │                │  │                │  │                    │  │
-│  │ spawn(omp,     │  │ chokidar watch │  │ HTTP GET polling   │  │
+│  │ spawn(omp,     │  │ chokidar watch │  │ On-demand GETs     │  │
 │  │  ["--mode",    │  │ ~/.omp/        │  │ localhost:3847     │  │
-│  │   "rpc-ui",    │  │ sessions/      │  │ 30s per active tab │  │
-│  │   "--approval- │  │                │  │                    │  │
-│  │    mode",mode] │  │ Parse 256-byte │  │ 15 endpoints       │  │
+│  │   "rpc-ui"] +  │  │ sessions/      │  │ per view, no timer │  │
+│  │   --session /  │  │                │  │                    │  │
+│  │   --chat flags │  │ Parse 256-byte │  │ 13 endpoints       │  │
 │  │                │  │ title slot +   │  │ Range: 1h|24h|7d|  │  │
 │  │ env: {         │  │ 4KB header +   │  │ 30d|90d|all        │  │
 │  │  PI_RPC_EMIT_  │  │ 32KB tail      │  │                    │  │
@@ -24,7 +24,7 @@
 │  ┌───────┴────────────────────┴──────────────────────┴──────────┐ │
 │  │                    IPC Bridge (contextBridge)                  │ │
 │  │  invoke() → commands    on() → event streams                  │ │
-│  │  Serialized clone       Batched at 16ms                       │ │
+│  │  Serialized clone       Batched at 32ms                       │ │
 │  └────────────────────────────┬──────────────────────────────────┘ │
 │                               │                                    │
 │  ┌────────────────────────────┴──────────────────────────────────┐ │
@@ -42,7 +42,7 @@
 │  └────────────────────────────────────────────────────────────────┘ │
 │  ┌────────────────────────────────────────────────────────────────┐ │
 │  │                     React Components                             │ │
-│  │  ChatStream · WorkspaceDock · ToolRenderers(28+) · DiffViewer  │ │
+│  │  ChatStream · WorkspaceDock · ToolRenderers(...) · DiffViewer  │ │
 │  │  Todo/Plan/Agents/Queue cards · ModelPicker · CommandPalette   │ │
 │  │  SettingsForm · StatsDashboard · ExtensionDialogs             │ │
 │  └────────────────────────────────────────────────────────────────┘ │
@@ -63,22 +63,22 @@
 |---|---|---|
 | `sidecar.ts` | Spawn/kill omp, lifecycle, restart | `child_process.spawn`; restart on exit!=0 (3 attempts, 1s/2s/4s backoff); no restart on exit=0 |
 | `rpc-bridge.ts` | NDJSON framing, v2 chunk reassembly | readline on stdout; `ChunkReassembler` validates chunkId/index/count/byteLength; 64MB ceiling |
-| `rpc-client.ts` | Typed command methods, id correlation | `Promise.withResolvers()` per command; 30s timeout; commands serialized (only `bash` is concurrent) |
-| `event-batcher.ts` | Batch events at 16ms for renderer | Accumulate in array; flush via `setTimeout(16)`; never drop `message_update` or lifecycle events; drop intermediate `tool_execution_update` under backpressure (>1000 buffered) |
+| `rpc-client.ts` | Typed command methods, id correlation | `Promise.withResolvers()` per command; 8s timeout; commands serialized (only `bash` is concurrent) |
+| `event-batcher.ts` | Batch events at 32ms for renderer | Accumulate in array; flush via `setTimeout(32)`; never drop `message_update` or lifecycle events; drop intermediate `tool_execution_update` under backpressure (>1000 buffered) |
 | `session-index.ts` | Watch sessions dir, parse metadata | chokidar + `awaitWriteFinish: 300ms`; parse 256-byte title slot + 4KB header; LRU 4096 entries keyed by (mtimeMs, size) |
-| `stats-client.ts` | HTTP GET to stats server | `fetch` with AbortSignal; 30s poll per active route; discovery via `x-omp-stats-dashboard` header probe |
+| `stats-client.ts` | HTTP GET to stats server | `fetch` with AbortSignal and a 5s request timeout; 13 allow-listed endpoints; discovery via `x-omp-stats-dashboard` header probe |
 | `log-watcher.ts` | Tail log files | `fs.createReadStream` from last offset; 1000-line ring buffer; poll fallback where fs.watch unreliable |
 | `broker-client.ts` | Daemon broker socket (optional) | Connect to `~/.omp/daemon/<hash>/broker.sock`; read token from `broker.token`; JSON-line protocol with auth field |
 | `tray.ts` | System tray | Status icon (idle/streaming/error); quick actions |
 | `updater.ts` | Auto-update | electron-updater; GitHub Releases feed |
 | `window.ts` | Window management | Multi-window; state persistence via electron-store; deep link `omp://` |
-| `ipc.ts` | IPC handler registration | Type-safe channel map; all handlers validated with zod |
+| `ipc.ts` | IPC handler registration | Const channel map (`IPC_COMMANDS`/`IPC_EVENTS`) typed end to end; payloads narrowed at the boundary where they are read |
 
 ## Preload (`src/preload/index.ts`)
 
 ```typescript
 contextBridge.exposeInMainWorld("omp", {
-  rpc: { /* 42+ typed command methods */ },
+  rpc: { /* typed command methods, one per RPC command */ },
   events: { /* subscribe/unsubscribe to event streams */ },
   ui: { /* extension UI responses, host tool/URI results */ },
   sessions: { /* list, delete, metadata */ },
@@ -94,15 +94,15 @@ contextBridge.exposeInMainWorld("omp", {
 | `stores/` | Zustand stores (session, messages, tools, subagents, model, todo, settings, stats, ui, extensionUi) |
 | `components/chat/` | MessageBubble, StreamingText, ThinkingBlock, MarkdownRenderer, CodeBlock |
 | `components/chat/dock/` | WorkspaceDock plus Todo, Plan, Agents, and Queue live cards mounted between transcript and composer |
-| `components/tools/` | 28 named renderers + generic fallback |
+| `components/tools/` | One dedicated renderer per tool type, plus a generic fallback |
 | `components/panels/` | Secondary workspace and management surfaces; the workspace drawer mounts Diff, Files, and Logs only |
 | `components/dialogs/` | ExtensionDialogs (select/confirm/input/editor/open_url), ApprovalDialog, CommandPalette, ModelPicker |
-| `components/settings/` | Tabbed settings form (read config.yml + RPC commands) |
+| `components/settings/` | Tabbed settings form (values over RPC, provider entries via `models.yml`) |
 | `components/stats/` | Dashboard views (10 routes matching stats API) |
 | `components/layout/` | TitleBar, Sidebar, InputArea, PanelContainer |
 | `hooks/` | useRpcEvent, useSessionList, useStats, useExtensionUi, useVirtualScroll |
 | `lib/` | Event parser, markdown pipeline, diff renderer, theme tokens, keymap |
-| `styles/` | Tailwind config, 95-color theme token system |
+| `styles/` | Tailwind config plus the `--omp-*` theme token system |
 
 `ChatStream` owns the primary vertical composition: virtualized transcript → `WorkspaceDock` → composer. `WorkspaceDock` mounts live Todo, Plan, Agents, and Queue cards, owns their only vertical scroll region, and coordinates focused large-list views through `WorkspaceDockFocus`. `PanelContainer` is a separate secondary drawer limited to Diff, Files, and Logs.
 
@@ -116,14 +116,15 @@ App Launch
     +--> Create BrowserWindow (loads renderer bundle)
     |       \--> Renderer shows "Connecting..." skeleton
     |
-    +--> Spawn: omp --mode rpc-ui --approval-mode <mode> [flags]
-    |   env: { ...process.env, PI_RPC_EMIT_TITLE: "1", PI_NO_PTY: "1" }
+    +--> Spawn: omp --mode rpc-ui [--session <path> | --no-auto-resume] [--chat] [user flags]
+    |   env: { ...process.env, PI_RPC_EMIT_TITLE: "1", PI_NO_PTY: "1", PI_NOTIFICATIONS: "off" }
+    |        + login-shell PATH and proxy vars resolved by the main process
     |   cwd: <project directory>
     |   stdio: ["pipe", "pipe", "pipe"]
     |       |
     |       +--> stdout readline -> parse NDJSON
     |       +--> Wait for { type: "ready" } frame
-    |       +--> Send { id: "proto-1", type: "negotiate_protocol", protocolVersion: 2 }
+    |       +--> If ready advertises v2 within safe limits: send negotiate_protocol (v2), else stay on v1
     |       +--> Receive success -> enable v2 chunked output
     |       +--> Emit "sidecar:ready" to renderer
     |       |
@@ -145,7 +146,8 @@ App Launch
 | `omp --mode rpc-ui` | stdio NDJSON (v1/v2, 64MB chunks) | Bidirectional | All agent operations |
 | `omp stats` HTTP server | localhost:3847, GET JSON | Read-only | Usage/cost/behavior analytics |
 | `~/.omp/sessions/*.jsonl` | File read | Read-only | Session listing, history metadata |
-| `~/.omp/config.yml` | File read | Read-only | Display current configuration |
+| `~/.omp/models.yml` (`models.yaml` fallback) | File read + atomic write | Read-write | Third-party provider and custom model config |
+| Settings | RPC `get_settings` / `set_setting` | Read-write | Never read from a config file by the renderer |
 | `~/.omp/logs/omp.*.log` | File read (tail) | Read-only | Log viewer |
 | `~/.omp/daemon/<hash>/broker.sock` | Unix socket + token auth | Bidirectional | Process management, PTY (optional) |
 
@@ -167,22 +169,23 @@ webPreferences: {
   contextIsolation: true,
   nodeIntegration: false,
   sandbox: true,
-  webSecurity: true,
 }
 ```
 
-CSP (index.html meta):
+CSP (`src/renderer/index.html` meta):
 - `default-src 'self'`
 - `script-src 'self'`
 - `style-src 'self' 'unsafe-inline'`
-- `img-src 'self' data: blob:`
-- `connect-src 'self' http://localhost:3847`
+- `font-src 'self' data:`
+- `img-src 'self' data: blob: https: http:`
+- `media-src 'self' blob:`
+- `connect-src 'self'` — the renderer never talks to the stats server directly; stats requests go through the main process
 - `worker-src 'self' blob:`
 
 Key security properties:
 - All filesystem access in main process only
 - Preload exposes minimal typed API (no raw IPC channels leaked)
-- Session files opened `O_RDONLY`
+- Session files are only ever read, and only from the main process
 - Sidecar inherits env (API keys stay in main process, never serialized to renderer)
 - Daemon broker requires token auth (read from `broker.token` file)
 

@@ -3,7 +3,7 @@
 ## Prerequisites
 
 - **macOS** (required for DMG build targets)
-- **Bun >= 1.3.14**
+- **Bun >= 1.4** (`build:omp` fails on 1.3 — check `bun --version` before packaging, and beware a Homebrew `bun` earlier than the one in `~/.bun/bin`)
 - Two repos checked out in a nested layout:
 
 ```
@@ -49,7 +49,7 @@ bun run package:win
 bun run package:linux
 ```
 
-> `resources/omp*` are gitignored build artifacts (~120 MB each). You must run `build:omp` before packaging.
+> `resources/omp*` are gitignored build artifacts (~200 MB each). You must run `build:omp` before packaging.
 
 ## Dev Commands
 
@@ -64,7 +64,7 @@ OMP_SIDECAR=source bun run dev
 bun run check:types         # tsc --noEmit
 
 # Lint & format
-bun run check               # biome check + tsc
+bun run check               # surface lint + biome check + tsc
 bun run lint                # biome lint
 bun run fix                 # biome check --write --unsafe
 bun run fmt                 # biome format --write
@@ -74,19 +74,22 @@ bun run test                # vitest run
 bun run test:watch          # vitest (watch mode)
 bun run test:e2e            # playwright
 bun run bench               # vitest bench
+
+# RPC contract between renderer and sidecar
+bun run check:protocol      # scripts/check-protocol.ts
 ```
 
 ## Code Generation
 
 ```bash
-bun run gen:types           # Generate TypeScript types
-bun run gen:icons            # Generate icons
-bun run gen:settings-schema  # Generate settings schema
+bun run gen:types                   # Generate TypeScript types
+bun run gen:icons                   # Generate icons
+bun scripts/gen-settings-schema.ts  # Generate settings schema
 ```
 
 ## Release Checklist
 
-The v0.9.6 release bundles omp 18.1.20 from monorepo commit `9b2a43514bfcfc0b9607ac9ac160115aec897f06`.
+Which omp revision each build carries is recorded in that release's notes, not here — the sidecar is compiled from whatever `nornzach/oh-my-pi` checkout you ran `build:omp` against.
 
 Before cutting a release:
 
@@ -131,12 +134,21 @@ Then resolve conflicts manually and re-run.
 
 | Script | Purpose |
 |---|---|
-| `build-bundled-omp.ts` | Compile the agent sidecar binary |
-| `gen-types.ts` | Generate TypeScript types |
-| `gen-icons.ts` | Generate icons |
-| `gen-settings-schema.ts` | Generate settings schema |
+| `build-bundled-omp.ts` | Compile the agent sidecar binary (what `build:omp` runs) |
+| `check-main-bundle.ts` | Assert the packaged `.app` carries every runtime import of the main bundle |
+| `check-protocol.ts` | Diff the renderer's RPC types against the adjacent `coding-agent` source |
+| `lint-surfaces.mjs` | Enforce the surface-color and typography policy |
+| `gen-types.ts` / `gen-icons.ts` / `gen-settings-schema.ts` | Code generation |
+| `capture-showcase.ts` + `showcase-data.ts` / `showcase-fixture.ts` | Regenerate `docs/screenshots/<lang>/` against a synthetic fixture workspace |
 | `smoke-sidecar.mjs` | Smoke-test the sidecar binary |
 | `sync-upstream.sh` | Sync monorepo with upstream |
+| `protocol/contract.ts` | The RPC contract fixture `check:protocol` compares against |
+
+The capture writes PNGs to `docs/screenshots/<lang>/`; the landing page ships WebP copies under `site/assets/`. Screenshots are never captured from a real working directory — `showcase-fixture.ts` builds a throwaway project so nothing personal can end up in a published image.
+
+## Public Site
+
+`site/index.html` is the GitHub Pages landing page; Pages publishes the `site/` directory, not the repo root. Its version string and both download links are hydrated from the Releases API when the page is opened, so cutting a release needs no site edit — the numbers in the HTML are only the no-JS fallback. Never commit a root `index.html`: it is a stale renderer-entry build output, and at the repo root it would replace the landing page live.
 
 ## Tech Stack
 

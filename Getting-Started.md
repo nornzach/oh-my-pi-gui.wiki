@@ -2,16 +2,16 @@
 
 ## 1. Install
 
-Download [v0.9.6](https://github.com/nornzach/oh-my-pi-gui/releases/tag/v0.9.6) from GitHub Releases:
+Download the latest `.dmg` from [GitHub Releases](https://github.com/nornzach/oh-my-pi-gui/releases/latest). Every release ships both architectures:
 
 | Architecture | File |
 |---|---|
-| Apple Silicon (M1/M2/M3/M4) | `omp-<version>-arm64.dmg` |
+| Apple Silicon | `omp-<version>-arm64.dmg` |
 | Intel | `omp-<version>.dmg` |
 
 Open the `.dmg` and drag **omp** into **Applications**.
 
-> The build is unsigned. On first launch, macOS may block it: **right-click → Open**, or go to *System Settings → Privacy & Security → Open Anyway*.
+> The build is ad-hoc signed but not notarized. On first launch, macOS may block it: **right-click → Open**, or go to *System Settings → Privacy & Security → Open Anyway*.
 
 ## 2. Sign In to a Provider
 
