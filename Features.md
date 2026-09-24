@@ -5,6 +5,7 @@
 - **Streaming text** — token-by-token rendering with full Markdown (GFM, syntax-highlighted code, KaTeX math, mermaid diagrams)
 - **Thinking blocks** — collapsible reasoning display, toggle visibility with `⌃T`
 - **Tool cards** — dedicated renderers for bash, edit, read, grep, glob, find, task, debug, browser, computer, LSP, GitHub, and more
+- **Background coordination** — `wait` cards summarize background jobs and peer-agent waits; `read proc://…` exposes process/service state; `write agent://…` and `write proc://…/kill|mode` render peer messages and process controls as structured actions
 - **Native PDF pages** — PDF page screenshots returned by the bundled omp reader render directly inside read-tool cards
 - **Conversation navigator** — a stack of anchor buttons along the transcript (timestamp + preview) jumps between turns in long sessions; past 32 anchors it switches to a denser list, past 64 it compacts further
 - **Execution groups** — reasoning/tool phases collapse to a single-line disclosure and preserve the user's explicit open/closed state across streaming and finalization

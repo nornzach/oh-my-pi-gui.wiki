@@ -89,7 +89,7 @@ bun scripts/gen-settings-schema.ts  # Generate settings schema
 
 ## Release Checklist
 
-Which omp revision each build carries is recorded in that release's notes, not here — the sidecar is compiled from whatever `nornzach/oh-my-pi` checkout you ran `build:omp` against.
+Which omp revision each build carries is recorded in that release's notes, not here — the sidecar is compiled from whatever `nornzach/oh-my-pi` checkout you ran `build:omp` against. For the 0.9.9 GUI release, that source is monorepo merge commit `81b9f2507f` and the bundled sidecar reports `omp/18.3.0`.
 
 Before cutting a release:
 

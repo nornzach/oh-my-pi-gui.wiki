@@ -108,6 +108,19 @@ contextBridge.exposeInMainWorld("omp", {
 
 The sidebar applies session kind before grouping. `kind: "chat"` entries go to one global Chats section; all remaining entries are grouped by `cwd` as agent workspaces. This boundary also scopes workspace counts, context actions, and batch deletion.
 
+## Coordination Protocol Rendering
+
+The GUI follows the current omp coordination protocols instead of treating every tool result as plain text:
+
+| Protocol | GUI surface |
+|---|---|
+| `wait` | A bounded coordination card with job status, waited peer messages, cancellations, and expandable details. |
+| `read proc://<id>` | A structured process/job/service card showing state, command, timing, output, and related files. |
+| `write agent://<id>` | A peer-message card that keeps the destination and message content visible without looking like a file write. |
+| `write proc://<id>/kill` or `/mode` | An explicit process-control result with the operation and outcome. |
+
+Legacy `hub` entries keep their historical renderer so existing transcripts remain readable. New coordination previews use the same sanitization and bounded-scroll limits as other tool cards.
+
 ## Sidecar Lifecycle
 
 ```

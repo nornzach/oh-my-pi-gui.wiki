@@ -24,7 +24,7 @@ The TUI and GUI coexist and share the same `~/.omp` config and sessions.
 - **Persistent workspace** — open tabs, the active session, and recent-first sidebar order survive restarts and app upgrades
 - **Agent/chat separation** — tool-free chats live in a global sidebar section; project workspaces contain agent tasks only
 - **Command palette** — every `/` command as a searchable menu (`⌘K`)
-- **Visual tool calls** — bash, edit, read, grep, find, task rendered live with real diffs
+- **Visual tool calls** — bash, edit, read, grep, find, task, wait, and coordination protocols rendered live with real diffs and bounded structured details
 - **Semantic find** — the `find` tool's ranked hits, verified passages and coverage render natively
 - **Model delegation** — tag a model with `^provider/model`; delegations show as chips on your messages
 - **Model roles** — assign chat and specialist roles (image, web, speech, dictation, judge) with backend-filtered candidates
