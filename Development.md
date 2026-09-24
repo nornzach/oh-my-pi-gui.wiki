@@ -2,7 +2,9 @@
 
 ## Prerequisites
 
+- **Git** (required for all targets)
 - **macOS** (required for DMG build targets)
+- **Windows x64** can be cross-built from macOS or Linux; Windows runtime smoke testing still needs a Windows x64 host.
 - **Bun >= 1.4** (`build:omp` fails on 1.3 — check `bun --version` before packaging, and beware a Homebrew `bun` earlier than the one in `~/.bun/bin`)
 - Two repos checked out in a nested layout:
 
@@ -39,13 +41,16 @@ bun run build
 # Compile the agent sidecar binary
 bun run build:omp           # arm64 (Apple Silicon)
 bun run build:omp:x64       # x64 (Intel)
+bun run build:omp:win       # Windows x64 -> resources/omp.exe
 
 # Package into DMG
 bun run package:mac:arm64   # -> dist/omp-<ver>-arm64.dmg
 bun run package:mac:x64     # -> dist/omp-<ver>.dmg
 
+# Windows x64 (NSIS + portable)
+bun run package:win -- --publish never
+
 # Other platforms (experimental)
-bun run package:win
 bun run package:linux
 ```
 
@@ -89,7 +94,7 @@ bun scripts/gen-settings-schema.ts  # Generate settings schema
 
 ## Release Checklist
 
-Which omp revision each build carries is recorded in that release's notes, not here — the sidecar is compiled from whatever `nornzach/oh-my-pi` checkout you ran `build:omp` against. For the 0.9.9 GUI release, that source is monorepo merge commit `81b9f2507f` and the bundled sidecar reports `omp/18.3.0`.
+Which omp revision each build carries is recorded in that release's notes, not here — the sidecar is compiled from whatever `nornzach/oh-my-pi` checkout you ran `build:omp` against. For the 0.9.10 GUI release, that source is monorepo merge commit `81b9f2507f` and the bundled sidecar reports `omp/18.3.0`.
 
 Before cutting a release:
 
@@ -100,9 +105,11 @@ bunx vitest run              # must pass
 bun run build                # must succeed
 bun run package:mac:arm64    # build DMG
 bun run package:mac:x64      # build Intel DMG
+bun run build:omp:win        # build Windows x64 sidecar
+bun run package:win          # build Windows NSIS + portable packages
 ```
 
-Publish both ZIP/blockmap update payloads and `latest-mac.yml` with the DMGs; record the exact `nornzach/oh-my-pi` commit used to compile the bundled sidecars in the release notes.
+Publish both ZIP/blockmap update payloads and `latest-mac.yml` with the DMGs, plus the Windows installers, blockmap, and `latest.yml`; record the exact `nornzach/oh-my-pi` commit used to compile the bundled sidecars in the release notes.
 
 ## Code Conventions
 

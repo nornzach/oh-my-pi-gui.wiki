@@ -111,7 +111,7 @@ Every omp slash command is available as a grouped, searchable menu:
 - Checks GitHub Releases shortly after launch, then every few hours
 - Per-version dismissal (won't nag about a version you skipped)
 - Download stays user-initiated and reports live progress
-- Two install paths: certificate-signed builds stage the update and quit-and-install; ad-hoc-signed builds — which is what this repo publishes — fetch the architecture-matched DMG, verify its SHA-512 against the release metadata, and hand the replacement to Finder
+- Platform-aware update metadata: macOS clients use `latest-mac.yml` and architecture-matched DMGs, while Windows x64 clients use `latest.yml` and the NSIS installer; every payload is verified against its release metadata before replacement
 
 ## Crash Recovery
 

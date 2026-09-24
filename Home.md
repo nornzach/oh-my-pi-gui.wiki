@@ -4,7 +4,7 @@ Welcome to the **omp GUI** wiki — the desktop control center for the [omp](htt
 
 ## What is omp GUI?
 
-omp GUI is a native macOS desktop app that wraps the omp coding agent in a fast Electron shell. It bundles the agent as a built-in binary — **no need to separately install omp, Bun, or Node** — and provides a full visual interface for running parallel agent sessions, inspecting tool calls, and managing models, providers, and usage.
+omp GUI is a desktop app for macOS and Windows that wraps the omp coding agent in a fast Electron shell. It bundles the agent as a built-in binary — **no need to separately install omp, Bun, or Node** — and provides a full visual interface for running parallel agent sessions, inspecting tool calls, and managing models, providers, and usage.
 
 The TUI and GUI coexist and share the same `~/.omp` config and sessions.
 
@@ -34,8 +34,8 @@ The TUI and GUI coexist and share the same `~/.omp` config and sessions.
 
 ## Install
 
-Grab the `.dmg` for your Mac from [GitHub Releases](https://github.com/nornzach/oh-my-pi-gui/releases/latest) — every release ships both an Apple Silicon and an Intel build, and the release notes carry the changelog. The wiki deliberately does not mirror versions or download links; [Releases](https://github.com/nornzach/oh-my-pi-gui/releases) is the only place that is ever right.
+Choose the package for your platform from [GitHub Releases](https://github.com/nornzach/oh-my-pi-gui/releases/latest). macOS releases ship Apple Silicon and Intel DMGs; Windows releases ship an x64 NSIS installer and portable executable. The release notes carry the changelog, and [Releases](https://github.com/nornzach/oh-my-pi-gui/releases) is the authoritative source for versioned downloads.
 
-Open the `.dmg`, drag **omp** to **Applications**, then **right-click → Open** (the build is ad-hoc signed but not notarized).
+On macOS, open the `.dmg`, drag **omp** to **Applications**, then **right-click → Open** (the build is ad-hoc signed but not notarized). On Windows, run the installer or portable executable; the current package is unsigned, so SmartScreen may require **More info → Run anyway** after confirming the download source.
 
 See [Getting Started](Getting-Started) for the full walkthrough.
