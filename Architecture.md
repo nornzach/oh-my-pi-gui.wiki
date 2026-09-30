@@ -13,12 +13,12 @@
 │  │  ["--mode",    │  │ ~/.omp/        │  │ localhost:3847     │  │
 │  │   "rpc-ui"] +  │  │ sessions/      │  │ per view, no timer │  │
 │  │   --session /  │  │                │  │                    │  │
-│  │   --chat flags │  │ Parse 256-byte │  │ 13 endpoints       │  │
+│  │ --chat flags]  │  │                │  │                    │  │
+│  │                │  │ Parse 256-byte │  │ 13 endpoints       │  │
 │  │                │  │ title slot +   │  │ Range: 1h|24h|7d|  │  │
-│  │ env: {         │  │ 4KB header +   │  │ 30d|90d|all        │  │
-│  │  PI_RPC_EMIT_  │  │ 32KB tail      │  │                    │  │
-│  │  TITLE: "1"    │  │                │  │                    │  │
-│  │ }              │  │ LRU cache 4096 │  │                    │  │
+│  │ env: { ...      │  │ 4KB header +   │  │ 30d|90d|all        │  │
+│  │ PI_RPC_EMIT_    │  │ 32KB tail      │  │                    │  │
+│  │ TITLE: "1"      │  │ LRU cache 4096 │  │                    │  │
 │  └───────┬────────┘  └───────┬────────┘  └─────────┬──────────┘  │
 │          │                    │                      │             │
 │  ┌───────┴────────────────────┴──────────────────────┴──────────┐ │
@@ -64,8 +64,7 @@
 | `sidecar.ts` | Spawn/kill omp, lifecycle, restart | `child_process.spawn`; restart on exit!=0 (3 attempts, 1s/2s/4s backoff); no restart on exit=0 |
 | `rpc-bridge.ts` | NDJSON framing, v2 chunk reassembly | readline on stdout; `ChunkReassembler` validates chunkId/index/count/byteLength; 64MB ceiling |
 | `rpc-client.ts` | Typed command methods, id correlation | `Promise.withResolvers()` per command; 8s timeout; commands serialized (only `bash` is concurrent) |
-| `event-batcher.ts` | Batch events at 32ms for renderer | Accumulate in array; flush via `setTimeout(32)`; never drop `message_update` or lifecycle events; drop intermediate `tool_execution_update` under backpressure (>1000 buffered) |
-| `session-index.ts` | Watch sessions dir, parse metadata | chokidar + `awaitWriteFinish: 300ms`; parse 256-byte title slot + 4KB header; LRU 4096 entries keyed by (mtimeMs, size) |
+| `session-index.ts` | Watch sessions dir, parse metadata and restore history pages | chokidar + `awaitWriteFinish: 300ms`; parse 256-byte title slot + 4KB header; byte-bounded history reads; LRU 4096 entries keyed by (mtimeMs, size) |
 | `stats-client.ts` | HTTP GET to stats server | `fetch` with AbortSignal and a 5s request timeout; 13 allow-listed endpoints; discovery via `x-omp-stats-dashboard` header probe |
 | `log-watcher.ts` | Tail log files | `fs.createReadStream` from last offset; 1000-line ring buffer; poll fallback where fs.watch unreliable |
 | `broker-client.ts` | Daemon broker socket (optional) | Connect to `~/.omp/daemon/<hash>/broker.sock`; read token from `broker.token`; JSON-line protocol with auth field |

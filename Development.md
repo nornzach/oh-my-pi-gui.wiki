@@ -50,8 +50,6 @@ bun run package:mac:x64     # -> dist/omp-<ver>.dmg
 # Windows x64 (NSIS + portable)
 bun run package:win -- --publish never
 
-# Other platforms (experimental)
-bun run package:linux
 ```
 
 > `resources/omp*` are gitignored build artifacts (~200 MB each). You must run `build:omp` before packaging.
@@ -94,7 +92,7 @@ bun scripts/gen-settings-schema.ts  # Generate settings schema
 
 ## Release Checklist
 
-Which omp revision each build carries is recorded in that release's notes, not here — the sidecar is compiled from whatever `nornzach/oh-my-pi` checkout you ran `build:omp` against. For the 0.9.10 GUI release, that source is monorepo merge commit `81b9f2507f` and the bundled sidecar reports `omp/18.3.0`.
+The v0.9.11 GUI release bundles omp **18.4.4** from monorepo commit `041735fbbe`. Record the exact agent revision used for each future build in that release's notes; the sidecar is compiled from whatever `nornzach/oh-my-pi` checkout you ran `build:omp` against.
 
 Before cutting a release:
 
@@ -103,13 +101,13 @@ bun run check:types          # must pass
 bunx biome check .           # must pass
 bunx vitest run              # must pass
 bun run build                # must succeed
-bun run package:mac:arm64    # build DMG
-bun run package:mac:x64      # build Intel DMG
-bun run build:omp:win        # build Windows x64 sidecar
-bun run package:win          # build Windows NSIS + portable packages
+bun run package:mac:arm64   # build omp-0.9.11-arm64.dmg
+bun run package:mac:x64     # build omp-0.9.11.dmg
+bun run build:omp:win       # build Windows x64 sidecar
+bun run package:win          # build omp-0.9.11-setup.exe and omp-0.9.11-portable.exe
 ```
 
-Publish both ZIP/blockmap update payloads and `latest-mac.yml` with the DMGs, plus the Windows installers, blockmap, and `latest.yml`; record the exact `nornzach/oh-my-pi` commit used to compile the bundled sidecars in the release notes.
+Publish both ZIP/blockmap update payloads and `latest-mac.yml` with the DMGs, plus the Windows installers, blockmap, and `latest.yml`; record the exact `nornzach/oh-my-pi` commit used to compile the bundled sidecars in the release notes. macOS sidecars are ad-hoc signed during the build; Windows packages remain unsigned.
 
 ## Code Conventions
 

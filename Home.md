@@ -6,7 +6,7 @@ Welcome to the **omp GUI** wiki — the desktop control center for the [omp](htt
 
 omp GUI is a desktop app for macOS and Windows that wraps the omp coding agent in a fast Electron shell. It bundles the agent as a built-in binary — **no need to separately install omp, Bun, or Node** — and provides a full visual interface for running parallel agent sessions, inspecting tool calls, and managing models, providers, and usage.
 
-The TUI and GUI coexist and share the same `~/.omp` config and sessions.
+The current release is **v0.9.11**, bundling omp **18.4.4** from monorepo commit `041735fbbe`. Large saved transcripts restore through byte-bounded paging, background tabs remain active until `session_settled`, and bundled macOS sidecars are ad-hoc signed. The gallery may show earlier GUI surfaces; the release notes are authoritative.
 
 ## Quick Links
 
@@ -34,8 +34,15 @@ The TUI and GUI coexist and share the same `~/.omp` config and sessions.
 
 ## Install
 
-Choose the package for your platform from [GitHub Releases](https://github.com/nornzach/oh-my-pi-gui/releases/latest). macOS releases ship Apple Silicon and Intel DMGs; Windows releases ship an x64 NSIS installer and portable executable. The release notes carry the changelog, and [Releases](https://github.com/nornzach/oh-my-pi-gui/releases) is the authoritative source for versioned downloads.
+Choose the package for your platform from [GitHub Releases](https://github.com/nornzach/oh-my-pi-gui/releases/tag/v0.9.11):
 
-On macOS, open the `.dmg`, drag **omp** to **Applications**, then **right-click → Open** (the build is ad-hoc signed but not notarized). On Windows, run the installer or portable executable; the current package is unsigned, so SmartScreen may require **More info → Run anyway** after confirming the download source.
+| Platform | Download |
+|---|---|
+| macOS Apple Silicon | `omp-0.9.11-arm64.dmg` |
+| macOS Intel | `omp-0.9.11.dmg` |
+| Windows x64 installer | `omp-0.9.11-setup.exe` |
+| Windows x64 portable | `omp-0.9.11-portable.exe` |
+
+On macOS, open the DMG and drag **omp** to **Applications**. The app and bundled sidecar are ad-hoc signed but not notarized, so the first launch may require **right-click → Open**. Windows packages are currently unsigned; SmartScreen may require **More info → Run anyway** after confirming the source.
 
 See [Getting Started](Getting-Started) for the full walkthrough.

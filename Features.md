@@ -21,8 +21,9 @@
 - **Session tabs** — up to 10 parallel tabs, each with its own sidecar
 - **Two-session split view** — drag a tab into the workspace or use its context menu to render two isolated sessions side by side or stacked, with a resizable keyboard-accessible divider
 - **Persistent tab workspace** — open-tab order and the active session survive restarts and app replacement; disposable empty startup tabs are removed after real work opens
+- **Settled background runs** — background tabs continue running until the agent reports `session_settled`, so late session events are not lost
+- **Large-history restore** — saved transcripts are restored with byte-bounded paging rather than loading an entire large file at once
 - **Recent-first navigation** — sessions and workspace groups move by last use while pinned sessions remain first
-- **Shared session pins** — GUI pinning stays synchronized with the bundled agent without losing concurrent changes from another window or the CLI
 - **Branch & fork** — branch inside the current session, or copy the conversation through any user or assistant turn into an independent session opened in a new tab
 - **Session tree** — visual fork graph showing session lineage
 - **Handoff** — transfer a session to a new window or teammate

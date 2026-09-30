@@ -2,23 +2,23 @@
 
 ## 1. Install
 
-Download the package for your platform from [GitHub Releases](https://github.com/nornzach/oh-my-pi-gui/releases/latest). macOS releases ship both architectures:
+Download the v0.9.11 package for your platform from [GitHub Releases](https://github.com/nornzach/oh-my-pi-gui/releases/tag/v0.9.11). macOS releases ship both architectures:
 
 | Architecture | File |
 |---|---|
-| Apple Silicon | `omp-<version>-arm64.dmg` |
-| Intel | `omp-<version>.dmg` |
+| Apple Silicon | `omp-0.9.11-arm64.dmg` |
+| Intel | `omp-0.9.11.dmg` |
 
 Open the `.dmg` and drag **omp** into **Applications**.
 
-> The build is ad-hoc signed but not notarized. On first launch, macOS may block it: **right-click → Open**, or go to *System Settings → Privacy & Security → Open Anyway*.
+> The app and bundled macOS sidecar are ad-hoc signed but not notarized. On first launch, macOS may block it: **right-click → Open**, or go to *System Settings → Privacy & Security → Open Anyway*.
 
 Windows x64 releases provide two packages:
 
 | Package | File |
 |---|---|
-| Installer | `omp-<version>-setup.exe` |
-| Portable | `omp-<version>-portable.exe` |
+| Installer | `omp-0.9.11-setup.exe` |
+| Portable | `omp-0.9.11-portable.exe` |
 
 The Windows package is currently unsigned. After confirming the download source, SmartScreen may require **More info → Run anyway** on first launch.
 
