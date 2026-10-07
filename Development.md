@@ -5,6 +5,7 @@
 - **Git** (required for all targets)
 - **macOS** (required for DMG build targets)
 - **Windows x64** can be cross-built from macOS or Linux; Windows runtime smoke testing still needs a Windows x64 host.
+- **Linux x64** release packages (AppImage + deb) are built by CI (`.github/workflows/release-linux.yml`), not locally.
 - **Bun >= 1.4** (`build:omp` fails on 1.3 — check `bun --version` before packaging, and beware a Homebrew `bun` earlier than the one in `~/.bun/bin`)
 - Two repos checked out in a nested layout:
 
@@ -90,24 +91,20 @@ bun run gen:icons                   # Generate icons
 bun scripts/gen-settings-schema.ts  # Generate settings schema
 ```
 
-## Release Checklist
+## Release Process
 
-The v0.9.11 GUI release bundles omp **18.4.4** from monorepo commit `041735fbbe`. Record the exact agent revision used for each future build in that release's notes; the sidecar is compiled from whatever `nornzach/oh-my-pi` checkout you ran `build:omp` against.
+The canonical, step-by-step procedure is the [Release Runbook in `AGENTS.md`](https://github.com/nornzach/oh-my-pi-gui/blob/main/AGENTS.md#release-runbook). Every release follows it in order:
 
-Before cutting a release:
+1. **Preconditions** — both checkouts (GUI and monorepo) on `main` and clean.
+2. **Upstream sync** — `bash packages/gui/scripts/sync-upstream.sh`; push monorepo results to the fork.
+3. **Release prep** — bump `package.json`, write the `CHANGELOG.md` section, update the README (English **and** 中文), then `bunx vitest run && bun run check:types && bun run build`.
+4. **Commit, tag, push** — `release(gui): vX.Y.Z`, tag `vX.Y.Z`.
+5. **Sidecars** — `bun run build:omp` and `bun run build:omp:x64`, `file` to confirm each architecture, `bun scripts/smoke-sidecar.mjs` on each.
+6. **Installers** — `bun run package:mac:arm64 -- --publish never` and `bun run package:mac:x64 -- --publish never` (never plain `package:mac`); verify `codesign --verify --deep --strict` and the bundled sidecar's architecture; merge both architectures into one `latest-mac.yml`.
+7. **Publish** — the GitHub Release with both DMGs, both ZIPs, blockmaps and the merged `latest-mac.yml`; record the monorepo commit the sidecars were built from.
+8. **Windows and Linux** — built by CI on release publish (`release-windows.yml`, `release-linux.yml`): each reproduces the sidecar from `sidecar-source.json`'s monorepo pin, smoke-tests it, and attaches its installers plus `latest.yml` / `latest-linux.yml`.
 
-```bash
-bun run check:types          # must pass
-bunx biome check .           # must pass
-bunx vitest run              # must pass
-bun run build                # must succeed
-bun run package:mac:arm64   # build omp-0.9.11-arm64.dmg
-bun run package:mac:x64     # build omp-0.9.11.dmg
-bun run build:omp:win       # build Windows x64 sidecar
-bun run package:win          # build omp-0.9.11-setup.exe and omp-0.9.11-portable.exe
-```
-
-Publish both ZIP/blockmap update payloads and `latest-mac.yml` with the DMGs, plus the Windows installers, blockmap, and `latest.yml`; record the exact `nornzach/oh-my-pi` commit used to compile the bundled sidecars in the release notes. macOS sidecars are ad-hoc signed during the build; Windows packages remain unsigned.
+v0.9.17 bundles omp **18.8.0** from monorepo commit `97990a6c89`. The sidecar is compiled from whatever `nornzach/oh-my-pi` checkout you ran `build:omp` against, so always record the revision.
 
 ## Code Conventions
 
@@ -125,15 +122,18 @@ To sync the monorepo with upstream omp changes:
 bash packages/gui/scripts/sync-upstream.sh
 ```
 
-This re-provisions natives, rebuilds the sidecar, and runs the GUI build + tests.
+This fetches upstream, merges `upstream/main`, re-provisions natives, rebuilds the sidecar, and runs the GUI build + tests.
 
-If you hit a merge conflict during sync:
+If the merge stops on a conflict, resolve it **first**, commit at the monorepo root, then resume after the merge step:
 
 ```bash
+# at the monorepo root (git there = the nornzach/oh-my-pi fork)
+git add -A && git commit
 SKIP_MERGE=1 bash packages/gui/scripts/sync-upstream.sh
+git push origin main            # never push to upstream
 ```
 
-Then resolve conflicts manually and re-run.
+Format monorepo files with the monorepo's own tooling (`oxfmt` / `oxlint`), not the GUI's Biome — Biome reformatting there creates large diffs against upstream and future merge conflicts.
 
 ## Scripts Directory
 
@@ -153,13 +153,13 @@ The capture writes PNGs to `docs/screenshots/<lang>/`; the landing page ships We
 
 ## Public Site
 
-`site/index.html` is the GitHub Pages landing page; Pages publishes the `site/` directory, not the repo root. Its version string and both download links are hydrated from the Releases API when the page is opened, so cutting a release needs no site edit — the numbers in the HTML are only the no-JS fallback. Never commit a root `index.html`: it is a stale renderer-entry build output, and at the repo root it would replace the landing page live.
+`site/index.html` is the GitHub Pages landing page; Pages publishes the `site/` directory, not the repo root. Its version string and download links (both DMGs, the Windows installer, and the Linux AppImage) are hydrated from the Releases API when the page is opened, so cutting a release needs no site edit — the numbers in the HTML are only the no-JS fallback. Never commit a root `index.html`: it is a stale renderer-entry build output, and at the repo root it would replace the landing page live.
 
 ## Tech Stack
 
 | Layer | Technology |
 |---|---|
-| Shell | Electron 35 |
+| Shell | Electron 36 |
 | UI | React 19 |
 | State | Zustand |
 | Bundler | electron-vite |

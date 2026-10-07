@@ -14,6 +14,7 @@
 - **Image attachments** — paste or drag images into the composer
 - **Native writing assistance** — editable surfaces use platform spelling, autocorrect, sentence capitalization, and replacement suggestions
 - **Interrupt mode** — choose between "immediate" (abort on new input) or "wait" (queue)
+- **`/btw` side questions** — ask something outside the main conversation without touching its transcript. The answer streams as it is written, follow-ups continue the same side topic, **Stop answer** cancels a running one (closing the dialog does too), and **Branch into conversation** promotes a completed answer into the session. Topics are saved to the session's shared `/btw` history, which the TUI reads as well
 
 ## Session Management
 
@@ -25,7 +26,8 @@
 - **Large-history restore** — saved transcripts are restored with byte-bounded paging rather than loading an entire large file at once
 - **Recent-first navigation** — sessions and workspace groups move by last use while pinned sessions remain first
 - **Branch & fork** — branch inside the current session, or copy the conversation through any user or assistant turn into an independent session opened in a new tab
-- **Session tree** — visual fork graph showing session lineage
+- **Session tree** — visual fork graph showing session lineage; laid out in linear time, so sessions with tens of thousands of entries open without freezing
+- **Session model recovery** — reopening a session whose saved model is gone (provider removed, signed out) offers to continue on your current model; a tab restarted onto such a session falls back to the default model with a warning
 - **Handoff** — transfer a session to a new window or teammate
 - **Export** — export session as HTML
 - **Search** — session picker accessible via sidebar and command palette (`⌘K`)
@@ -48,7 +50,7 @@
 - **Per-role models** — assign different models to main agent, advisor, and subagents
 - **Model comparison** — side-by-side comparison of models
 - **Provider config** — add/edit/remove providers, OAuth login, API keys
-- **Live provider catalog** — login/logout and provider/model mutations refresh all selectors; custom OpenAI and Anthropic Messages endpoints discover `/v1/models` only when explicitly enabled
+- **Live provider catalog** — login/logout (sign-out removes every stored credential for the provider) and provider/model mutations refresh all selectors; custom OpenAI and Anthropic Messages endpoints discover `/v1/models` only when explicitly enabled
 - **Usage dashboard** — requests, tokens, cost, cache-hit, speed, errors with time ranges and charts
 - **Model benchmark** — run the bundled omp TTFT, prefill, and decode benchmark from a native results table
 
@@ -69,6 +71,7 @@ A compact **goal strip** in the dock carries the session's active goal and its c
 
 ## Context
 
+- **Context strategy row** — one line under the composer shows the running model, its context window, the compaction strategy, and the method that will really run for that model; click it to switch between Balanced, Preserve detail, and the experimental Notes-backed mode, tune the threshold and kept history, and toggle automatic compaction and larger-model promotion
 - **Context usage popover** — the composer shows used/available tokens in real time; the popover adds percentage, category breakdown, and explicit used/remaining totals
 - **Context report** — per-message token bars for auditing a session's context consumption
 - **Session metrics** — the title bar shows total tokens, cost, cache-hit rate, and actual execution time for the active session
@@ -79,6 +82,8 @@ A compact **goal strip** in the dock carries the session's active goal and its c
 - Clear surface hierarchy: canvas, sidebar, user bubbles (visible hairline border), and inset code blocks
 - Hover/press states change only color and alpha — layout never shifts on interaction (motion tokens `--omp-motion-fast` / `--omp-motion-med`, lint-enforced)
 - Session switching keeps the old transcript on screen until the new one is ready — no blank flash mid-switch
+- Calm motion: transcript turns, tool cards, and panels appear in place rather than sliding or cascading in; dialogs, menus, and toasts use short fades with no bounce or backdrop blur
+- Streaming replies render formatted as they arrive — lists, tables, and code blocks take their final shape immediately instead of reflowing when each paragraph completes
 
 ## Workspace Drawer
 
@@ -112,7 +117,7 @@ Every omp slash command is available as a grouped, searchable menu:
 - Checks GitHub Releases shortly after launch, then every few hours
 - Per-version dismissal (won't nag about a version you skipped)
 - Download stays user-initiated and reports live progress
-- Platform-aware update metadata: macOS clients use `latest-mac.yml` and architecture-matched DMGs, while Windows x64 clients use `latest.yml` and the NSIS installer; every payload is verified against its release metadata before replacement
+- Platform-aware update metadata: macOS clients use `latest-mac.yml` and architecture-matched DMGs, Windows x64 clients use `latest.yml` and the NSIS installer, and Linux clients use `latest-linux.yml`; every payload is verified against its release metadata before replacement
 
 ## Crash Recovery
 

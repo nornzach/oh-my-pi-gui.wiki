@@ -69,7 +69,23 @@ bun --cwd=packages/natives run build
 
 **Cause:** The Windows x64 package is currently unsigned.
 
-**Fix:** After confirming the installer or portable executable came from the official [v0.9.11 release](https://github.com/nornzach/oh-my-pi-gui/releases/tag/v0.9.11), choose **More info -> Run anyway**. If your organization blocks unsigned executables, use a signed build or ask an administrator to approve it.
+**Fix:** After confirming the installer or portable executable came from the official [v0.9.17 release](https://github.com/nornzach/oh-my-pi-gui/releases/tag/v0.9.17), choose **More info -> Run anyway**. If your organization blocks unsigned executables, use a signed build or ask an administrator to approve it.
+
+---
+
+### Linux AppImage does not start
+
+**Cause:** The AppImage is not executable, or the distribution lacks `libfuse2`, which the AppImage runtime needs to mount itself (newer Ubuntu releases no longer ship it by default).
+
+**Fix:** `chmod +x omp-<ver>.AppImage`, then install FUSE 2 (`sudo apt install libfuse2`, or `libfuse2t64` on Ubuntu 24.04+). Alternatively, install the `.deb` package, which needs no FUSE.
+
+---
+
+### `/btw` says "A /btw question is still running"
+
+**Cause:** The agent runs one side question at a time. Before v0.9.17, closing the Side Question dialog mid-answer left that answer running in the background, so the next question was rejected.
+
+**Fix:** Update to v0.9.17 or later — closing the dialog now stops the running answer, and **Stop answer** cancels it explicitly. On older builds, wait for the previous answer to finish.
 
 ---
 
@@ -139,19 +155,22 @@ Run from the monorepo root:
 bash packages/gui/scripts/sync-upstream.sh
 ```
 
-If you hit a merge conflict:
+If the merge stops on a conflict, resolve it first, commit at the monorepo root, and only then resume after the merge step:
 
 ```bash
+git add -A && git commit
 SKIP_MERGE=1 bash packages/gui/scripts/sync-upstream.sh
 ```
 
-Then resolve conflicts manually and re-run.
+Re-running with `SKIP_MERGE=1` before the merge is committed builds whatever half-resolved tree is on disk.
 
 ---
 
 ### Window opens blank / black on first launch after install
 
-**Cause:** The packaged app can stay on its blank pre-paint background for a while on the very first launch (Spotlight indexing, first-run of the ~200 MB sidecar binary, model-provider discovery timeouts) — and the packaged renderer can be stale if `bun run build` wasn't run right before `package:*`.
+**Windows, v0.9.14 and earlier:** the packaged app stayed blank because Electron's `en-US.pak` locale was stripped from the build ([#12](https://github.com/nornzach/oh-my-pi-gui/issues/12)). Fixed in v0.9.15 — update to the latest release.
+
+**Cause (macOS, first launch):** The packaged app can stay on its blank pre-paint background for a while on the very first launch (Spotlight indexing, first-run of the ~200 MB sidecar binary, model-provider discovery timeouts) — and the packaged renderer can be stale if `bun run build` wasn't run right before `package:*`.
 
 **Fix:**
 

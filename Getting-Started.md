@@ -2,12 +2,12 @@
 
 ## 1. Install
 
-Download the v0.9.11 package for your platform from [GitHub Releases](https://github.com/nornzach/oh-my-pi-gui/releases/tag/v0.9.11). macOS releases ship both architectures:
+Download the v0.9.17 package for your platform from [GitHub Releases](https://github.com/nornzach/oh-my-pi-gui/releases/tag/v0.9.17). macOS releases ship both architectures:
 
 | Architecture | File |
 |---|---|
-| Apple Silicon | `omp-0.9.11-arm64.dmg` |
-| Intel | `omp-0.9.11.dmg` |
+| Apple Silicon | `omp-0.9.17-arm64.dmg` |
+| Intel | `omp-0.9.17.dmg` |
 
 Open the `.dmg` and drag **omp** into **Applications**.
 
@@ -17,10 +17,19 @@ Windows x64 releases provide two packages:
 
 | Package | File |
 |---|---|
-| Installer | `omp-0.9.11-setup.exe` |
-| Portable | `omp-0.9.11-portable.exe` |
+| Installer | `omp-0.9.17-setup.exe` |
+| Portable | `omp-0.9.17-portable.exe` |
 
 The Windows package is currently unsigned. After confirming the download source, SmartScreen may require **More info → Run anyway** on first launch.
+
+Linux x64 releases provide two packages:
+
+| Package | File |
+|---|---|
+| AppImage | `omp-0.9.17.AppImage` |
+| Debian/Ubuntu | `omp_0.9.17_amd64.deb` |
+
+Make the AppImage executable (`chmod +x omp-0.9.17.AppImage`) and run it, or install the `.deb` with `sudo apt install ./omp_0.9.17_amd64.deb`.
 
 ## 2. Sign In to a Provider
 

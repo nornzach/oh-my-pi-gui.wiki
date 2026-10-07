@@ -4,9 +4,9 @@ Welcome to the **omp GUI** wiki — the desktop control center for the [omp](htt
 
 ## What is omp GUI?
 
-omp GUI is a desktop app for macOS and Windows that wraps the omp coding agent in a fast Electron shell. It bundles the agent as a built-in binary — **no need to separately install omp, Bun, or Node** — and provides a full visual interface for running parallel agent sessions, inspecting tool calls, and managing models, providers, and usage.
+omp GUI is a desktop app for macOS, Windows, and Linux that wraps the omp coding agent in a fast Electron shell. It bundles the agent as a built-in binary — **no need to separately install omp, Bun, or Node** — and provides a full visual interface for running parallel agent sessions, inspecting tool calls, and managing models, providers, and usage.
 
-The current release is **v0.9.11**, bundling omp **18.4.4** from monorepo commit `041735fbbe`. Large saved transcripts restore through byte-bounded paging, background tabs remain active until `session_settled`, and bundled macOS sidecars are ad-hoc signed. The gallery may show earlier GUI surfaces; the release notes are authoritative.
+The current release is **v0.9.17**, bundling omp **18.8.0** from monorepo commit `97990a6c89` (upstream v18.8.0 plus fork changes). Highlights: streaming `/btw` side questions with stop and branch, a context-strategy row under the composer, a calmer interface, and a session-tree fix for very long sessions. See the [release notes](https://github.com/nornzach/oh-my-pi-gui/releases/tag/v0.9.17) — they are authoritative; the gallery may show earlier GUI surfaces.
 
 ## Quick Links
 
@@ -30,19 +30,23 @@ The current release is **v0.9.11**, bundling omp **18.4.4** from monorepo commit
 - **Model roles** — assign chat and specialist roles (image, web, speech, dictation, judge) with backend-filtered candidates
 - **Conversation dock** — large Todo and Agents collections stay compact, avoid nested scrollbars, and expand into a focused full-list view
 - **Model & provider management** — OAuth login, live OpenAI/Anthropic-compatible model discovery, model comparison, usage dashboard
+- **`/btw` side questions** — ask outside the main conversation; answers stream, follow-ups stay in the same side topic, and a finished answer can be branched into the session
+- **Context strategy row** — the composer shows the running model, its window, and the compaction method that will actually run; click to switch strategy
 - **Bundled agent** — zero external dependencies, ships its own omp binary
 
 ## Install
 
-Choose the package for your platform from [GitHub Releases](https://github.com/nornzach/oh-my-pi-gui/releases/tag/v0.9.11):
+Choose the package for your platform from [GitHub Releases](https://github.com/nornzach/oh-my-pi-gui/releases/tag/v0.9.17):
 
 | Platform | Download |
 |---|---|
-| macOS Apple Silicon | `omp-0.9.11-arm64.dmg` |
-| macOS Intel | `omp-0.9.11.dmg` |
-| Windows x64 installer | `omp-0.9.11-setup.exe` |
-| Windows x64 portable | `omp-0.9.11-portable.exe` |
+| macOS Apple Silicon | `omp-0.9.17-arm64.dmg` |
+| macOS Intel | `omp-0.9.17.dmg` |
+| Windows x64 installer | `omp-0.9.17-setup.exe` |
+| Windows x64 portable | `omp-0.9.17-portable.exe` |
+| Linux x64 AppImage | `omp-0.9.17.AppImage` |
+| Linux x64 Debian/Ubuntu | `omp_0.9.17_amd64.deb` |
 
-On macOS, open the DMG and drag **omp** to **Applications**. The app and bundled sidecar are ad-hoc signed but not notarized, so the first launch may require **right-click → Open**. Windows packages are currently unsigned; SmartScreen may require **More info → Run anyway** after confirming the source.
+On macOS, open the DMG and drag **omp** to **Applications**. The app and bundled sidecar are ad-hoc signed but not notarized, so the first launch may require **right-click → Open**. Windows packages are currently unsigned; SmartScreen may require **More info → Run anyway** after confirming the source. On Linux, make the AppImage executable (`chmod +x`) or install the `.deb`.
 
 See [Getting Started](Getting-Started) for the full walkthrough.
