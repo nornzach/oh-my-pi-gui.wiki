@@ -69,7 +69,7 @@ bun --cwd=packages/natives run build
 
 **Cause:** The Windows x64 package is currently unsigned.
 
-**Fix:** After confirming the installer or portable executable came from the official [v0.9.17 release](https://github.com/nornzach/oh-my-pi-gui/releases/tag/v0.9.17), choose **More info -> Run anyway**. If your organization blocks unsigned executables, use a signed build or ask an administrator to approve it.
+**Fix:** After confirming the installer or portable executable came from the official [v0.9.18 release](https://github.com/nornzach/oh-my-pi-gui/releases/tag/v0.9.18), choose **More info -> Run anyway**. If your organization blocks unsigned executables, use a signed build or ask an administrator to approve it.
 
 ---
 
