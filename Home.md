@@ -6,7 +6,7 @@ Welcome to the **omp GUI** wiki — the desktop control center for the [omp](htt
 
 omp GUI is a desktop app for macOS, Windows, and Linux that wraps the omp coding agent in a fast Electron shell. It bundles the agent as a built-in binary — **no need to separately install omp, Bun, or Node** — and provides a full visual interface for running parallel agent sessions, inspecting tool calls, and managing models, providers, and usage.
 
-The current release is **v0.9.19**, bundling omp **18.9.1** from monorepo commit `bfe63c0b` (upstream v18.9.1 plus fork changes). This release carries an upstream agent refresh (v18.8.6 → v18.9.1): browser automation targets, per-session extra context files, scoped retry fallback, new OpenAI/Workers AI judgment backends, and corrected MCP tool-list refresh — plus a fully translated Chinese settings page with terminal-only options hidden. See the [release notes](https://github.com/nornzach/oh-my-pi-gui/releases/tag/v0.9.19) — they are authoritative; the gallery may show earlier GUI surfaces.
+The current release is **v0.9.20**, bundling omp **18.10.1** from monorepo commit `c0b153d8` (upstream v18.10.1 plus fork changes). This release is a broad redesign: the 10-tab limit is gone, background tabs announce finished or failed runs, the composer, sidebar and review panel are rebuilt, and Logs moved into their own window. Slash completion accepts digits and `:` again. See the [release notes](https://github.com/nornzach/oh-my-pi-gui/releases/tag/v0.9.20) — they are authoritative; the gallery may show earlier GUI surfaces.
 
 ## Quick Links
 
@@ -19,7 +19,7 @@ The current release is **v0.9.19**, bundling omp **18.9.1** from monorepo commit
 
 ## Key Features at a Glance
 
-- **Parallel sessions** — up to 10 tabs, each with its own sidecar and optional git worktree
+- **Parallel sessions** — unlimited tabs, each with its own sidecar and optional git worktree; background tabs signal completion and failures
 - **Two-session split view** — drag or right-click a tab to run two isolated sessions side by side or stacked
 - **Persistent workspace** — open tabs, the active session, and recent-first sidebar order survive restarts and app upgrades
 - **Agent/chat separation** — tool-free chats live in a global sidebar section; project workspaces contain agent tasks only
@@ -36,16 +36,16 @@ The current release is **v0.9.19**, bundling omp **18.9.1** from monorepo commit
 
 ## Install
 
-Choose the package for your platform from [GitHub Releases](https://github.com/nornzach/oh-my-pi-gui/releases/tag/v0.9.19):
+Choose the package for your platform from [GitHub Releases](https://github.com/nornzach/oh-my-pi-gui/releases/tag/v0.9.20):
 
 | Platform | Download |
 |---|---|
-| macOS Apple Silicon | `omp-0.9.19-arm64.dmg` |
-| macOS Intel | `omp-0.9.19.dmg` |
-| Windows x64 installer | `omp-0.9.19-setup.exe` |
-| Windows x64 portable | `omp-0.9.19-portable.exe` |
-| Linux x64 AppImage | `omp-0.9.19.AppImage` |
-| Linux x64 Debian/Ubuntu | `omp_0.9.19_amd64.deb` |
+| macOS Apple Silicon | `omp-0.9.20-arm64.dmg` |
+| macOS Intel | `omp-0.9.20.dmg` |
+| Windows x64 installer | `omp-0.9.20-setup.exe` |
+| Windows x64 portable | `omp-0.9.20-portable.exe` |
+| Linux x64 AppImage | `omp-0.9.20.AppImage` |
+| Linux x64 Debian/Ubuntu | `omp_0.9.20_amd64.deb` |
 
 On macOS, open the DMG and drag **omp** to **Applications**. The app and bundled sidecar are ad-hoc signed but not notarized, so the first launch may require **right-click → Open**. Windows packages are currently unsigned; SmartScreen may require **More info → Run anyway** after confirming the source. On Linux, make the AppImage executable (`chmod +x`) or install the `.deb`.
 

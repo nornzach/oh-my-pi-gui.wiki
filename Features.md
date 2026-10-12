@@ -19,7 +19,7 @@
 ## Session Management
 
 - **Code / Work navigation** — Code groups project-bound agents by workspace; Work uses a GUI-managed default workspace with no folder picker; searchable tool-free Chats remain separate
-- **Session tabs** — up to 10 parallel tabs, each with its own sidecar
+- **Session tabs** — as many parallel tabs as you like, each with its own sidecar; restored tabs start only when you open them
 - **Two-session split view** — drag a tab into the workspace or use its context menu to render two isolated sessions side by side or stacked, with a resizable keyboard-accessible divider
 - **Persistent tab workspace** — open-tab order and the active session survive restarts and app replacement; disposable empty startup tabs are removed after real work opens
 - **Settled background runs** — background tabs continue running until the agent reports `session_settled`, so late session events are not lost
