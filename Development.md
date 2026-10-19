@@ -104,7 +104,7 @@ The canonical, step-by-step procedure is the [Release Runbook in `AGENTS.md`](ht
 7. **Publish** — the GitHub Release with both DMGs, both ZIPs, blockmaps and the merged `latest-mac.yml`; record the monorepo commit the sidecars were built from.
 8. **Windows and Linux** — built by CI on release publish (`release-windows.yml`, `release-linux.yml`): each reproduces the sidecar from `sidecar-source.json`'s monorepo pin, smoke-tests it, and attaches its installers plus `latest.yml` / `latest-linux.yml`.
 
-v0.9.20 bundles omp **18.10.1** from monorepo commit `c0b153d8b4`. The sidecar is compiled from whatever `nornzach/oh-my-pi` checkout you ran `build:omp` against, so always record the revision.
+v0.9.23 bundles omp **18.12.2** from monorepo commit `72ca21f9`. The sidecar is compiled from whatever `nornzach/oh-my-pi` checkout you ran `build:omp` against, so always record the revision.
 
 ## Code Conventions
 
