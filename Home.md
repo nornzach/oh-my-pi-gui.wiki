@@ -6,7 +6,7 @@ Welcome to the **omp GUI** wiki — the desktop control center for the [omp](htt
 
 omp GUI is a desktop app for macOS, Windows, and Linux that wraps the omp coding agent in a fast Electron shell. It bundles the agent as a built-in binary — **no need to separately install omp, Bun, or Node** — and provides a full visual interface for running parallel agent sessions, inspecting tool calls, and managing models, providers, and usage.
 
-The current release is **v0.9.23**, bundling omp **18.12.2** from monorepo commit `72ca21f9` (upstream `main` plus fork changes). This release brings the app to feature parity with the terminal client: a config-warning banner, drag-and-drop files into the composer, edit-and-resend from any message, `/record` window capture, the full command palette (`/effort`, `/slow`, `/pin`, `/wt`, `/seance`, `/cleanse`, `/trace`, `/open`, `/ratchet`, `/modelpreset`, `/skillful`, `/extended-context`), usage reset-credit redemption, an advisor status badge, dedicated tool cards, and extension screens hosted in a terminal overlay. It also adds a third interface language — Russian, courtesy of an external contributor. See the [release notes](https://github.com/nornzach/oh-my-pi-gui/releases/tag/v0.9.23) — they are authoritative; the gallery may show earlier GUI surfaces.
+The current release is **v0.9.24**, bundling omp **18.12.6** from monorepo commit `566a0d96` (upstream `main` plus fork changes). Highlights: ask-and-remember approvals that persist file/folder grants (`/forget-approvals` clears them), live job widgets in the Jobs window, subagent stage and completion indicators, and a collapsible provider list in the model picker (thanks @jtmano). It also fixes a class of stalls where approval and confirmation dialogs raised from background tabs never reached the screen, and lifts modal dialogs onto a dedicated z tier so they can no longer hide beneath full-screen windows. See the [release notes](https://github.com/nornzach/oh-my-pi-gui/releases/tag/v0.9.24) — they are authoritative; the gallery may show earlier GUI surfaces.
 
 ## Quick Links
 
@@ -36,16 +36,16 @@ The current release is **v0.9.23**, bundling omp **18.12.2** from monorepo commi
 
 ## Install
 
-Choose the package for your platform from [GitHub Releases](https://github.com/nornzach/oh-my-pi-gui/releases/tag/v0.9.23):
+Choose the package for your platform from [GitHub Releases](https://github.com/nornzach/oh-my-pi-gui/releases/tag/v0.9.24):
 
 | Platform | Download |
 |---|---|
-| macOS Apple Silicon | `omp-0.9.23-arm64.dmg` |
-| macOS Intel | `omp-0.9.23.dmg` |
-| Windows x64 installer | `omp-0.9.23-setup.exe` |
-| Windows x64 portable | `omp-0.9.23-portable.exe` |
-| Linux x64 AppImage | `omp-0.9.23.AppImage` |
-| Linux x64 Debian/Ubuntu | `omp_0.9.23_amd64.deb` |
+| macOS Apple Silicon | `omp-0.9.24-arm64.dmg` |
+| macOS Intel | `omp-0.9.24.dmg` |
+| Windows x64 installer | `omp-0.9.24-setup.exe` |
+| Windows x64 portable | `omp-0.9.24-portable.exe` |
+| Linux x64 AppImage | `omp-0.9.24.AppImage` |
+| Linux x64 Debian/Ubuntu | `omp_0.9.24_amd64.deb` |
 
 On macOS, open the DMG and drag **omp** to **Applications**. The app and bundled sidecar are ad-hoc signed but not notarized, so the first launch may require **right-click → Open**. Windows packages are currently unsigned; SmartScreen may require **More info → Run anyway** after confirming the source. On Linux, make the AppImage executable (`chmod +x`) or install the `.deb`.
 
