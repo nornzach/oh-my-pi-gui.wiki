@@ -14,7 +14,8 @@
 - **Image attachments** — paste or drag images into the composer
 - **Native writing assistance** — editable surfaces use platform spelling, autocorrect, sentence capitalization, and replacement suggestions
 - **Interrupt mode** — choose between "immediate" (abort on new input) or "wait" (queue)
-- **`/btw` side questions** — ask something outside the main conversation without touching its transcript. The answer streams as it is written, follow-ups continue the same side topic, **Stop answer** cancels a running one (closing the dialog does too), and **Branch into conversation** promotes a completed answer into the session. Topics are saved to the session's shared `/btw` history, which the TUI reads as well
+- **`/btw` side questions** — ask something outside the main conversation without touching its transcript. The answer streams as it is written, follow-ups continue the same side topic, **Stop answer** cancels a running one, and **Branch into conversation** promotes a completed answer into the session. The drawer's **Side questions** tab lists every topic in the session and shows each full thread; `/btw` on its own opens it, and closing the `/btw` window leaves the answer streaming there. Topics are saved to the session's shared `/btw` history, which the TUI reads as well
+- **Find in the conversation** — **Edit → Find** (`⌘F`) opens a find bar over the transcript with a match count; `Enter` / `⇧Enter` (or `⌘G` / `⇧⌘G`) step through matches. In the browser panel `⌘F` still searches the page
 
 ## Session Management
 
@@ -30,7 +31,19 @@
 - **Session model recovery** — reopening a session whose saved model is gone (provider removed, signed out) offers to continue on your current model; a tab restarted onto such a session falls back to the default model with a warning
 - **Handoff** — transfer a session to a new window or teammate
 - **Export** — export session as HTML
-- **Search** — session picker accessible via sidebar and command palette (`⌘K`)
+- **Search** — session picker accessible via sidebar and command palette (`⌘K`); opening a global search result lands on the matching message
+- **Bulk selection** — turn on **Select** in the sidebar, or `⌘`-click and `⇧`-click sessions, then archive, unarchive or delete them together. `⌘A` selects every shown session and `⌫` deletes; deleting asks first, reports progress and skips running sessions. Archived sessions sit in their own collapsible section
+
+## Scheduled Tasks
+
+Recurring work that runs in the background while omp is open.
+
+- **Created from a conversation or the sidebar** — ask the agent to do something on a schedule ("check the dashboard every weekday at 9") and it drafts a task you confirm, edit or decline, or create one from **Scheduled tasks** in the sidebar
+- **Schedules** — once, every hour, day, weekday or week, a fixed interval, or a cron expression, with the next run times previewed as you edit; each task can be paused, run now, edited or archived
+- **Access** — read-only runs only look; workspace runs edit in their own git worktree, can run a shell check (for example `bun test`), and wait in a **Review** queue when they changed files
+- **Reports** — every run ends with a short report (done, nothing new, or failed with the reason); notifications and a dock badge flag what needs you, per the task's notify setting
+- **Insights** — runs per day, success rate, checks passed, cost by task, median duration and recent failures over 7, 30 or 90 days
+- **No catch-up storms** — slots the computer slept through are recorded as missed, never replayed
 
 ## Parallel Sessions & Worktrees
 
@@ -72,7 +85,7 @@ A compact **goal strip** in the dock carries the session's active goal and its c
 ## Context
 
 - **Context strategy row** — one line under the composer shows the running model, its context window, the compaction strategy, and the method that will really run for that model; click it to switch between Balanced, Preserve detail, and the experimental Notes-backed mode, tune the threshold and kept history, and toggle automatic compaction and larger-model promotion
-- **Context usage popover** — the composer shows used/available tokens in real time; the popover adds percentage, category breakdown, and explicit used/remaining totals
+- **Context breakdown by category** — `/context` and the usage popover beside Send show one stacked bar and a row per category (messages, tool schemas, system prompt, system context, skills) with tokens and share of the window, plus the auto-compact buffer and free space, matching the compaction threshold the strategy row shows
 - **Context report** — per-message token bars for auditing a session's context consumption
 - **Session metrics** — the title bar shows total tokens, cost, cache-hit rate, and actual execution time for the active session
 
@@ -91,9 +104,12 @@ The drawer is reserved for secondary workspace inspection:
 
 | Panel | What it shows |
 |---|---|
-| **Diff** | File diffs from agent edits |
+| **Overview** | Where the drawer opens: context use by category, folder, branch and model, uncommitted files, what is running (the agent, subagents, side questions, todo progress) and each MCP server's state, with links to the full views. Chat tabs show only context, workspace and running work |
+| **Side questions** | This session's `/btw` topics and their full threads, with follow-up, stop, copy and branch |
+| **Changes** | File diffs from agent edits |
 | **Files** | Workspace file tree plus in-drawer Markdown and text previews for local response links |
-| **Logs** | Sidecar log output (tail) |
+| **Terminal** | Terminal sessions for the workspace |
+| **Browser** | An in-app browser page |
 
 ## Command Palette (`⌘K`)
 

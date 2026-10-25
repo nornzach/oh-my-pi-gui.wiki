@@ -54,6 +54,25 @@ These work when the input box is focused:
 | `Esc` (in autocomplete) | Close menu |
 | `Esc` (in paste menu) | Paste inline |
 
+## Find in the Conversation
+
+| Key | Action |
+|---|---|
+| `⌘F` | Find in the conversation (in the browser page when it has focus) |
+| `Enter` / `⇧Enter` | Next / previous match while the find bar is open |
+| `⌘G` / `⇧⌘G` | Find next / previous (`F3` / `⇧F3` on Windows and Linux) |
+| `Esc` | Close the find bar |
+
+## Sidebar Selection
+
+| Key | Action |
+|---|---|
+| `⌘`-click | Select or deselect a session |
+| `⇧`-click | Select every session between two clicks |
+| `⌘A` | Select every session shown (while selecting) |
+| `⌫` | Delete the selected sessions (asks first) |
+| `Esc` | Leave selection |
+
 ## Input Prefixes
 
 Type these at the start of the input box to trigger special modes:
@@ -76,6 +95,8 @@ Type these at the start of the input box to trigger special modes:
 | `⌘B` | Toggle Sidebar |
 | `⌘J` | Toggle Panel |
 | `⌘E` | Export HTML |
+| `⌘F` | Find |
+| `⌘G` / `⇧⌘G` | Find Next / Find Previous |
 
 > `⌘T` (new tab) and `⇧⌘T` (new chat tab) are intentionally **not** menu accelerators — they live only in the renderer keymap so users can remap them.
 
