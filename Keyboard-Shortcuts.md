@@ -44,7 +44,8 @@ These work when the input box is focused:
 |---|---|
 | `Enter` | Send message |
 | `⇧Enter` | New line |
-| `⌃Enter` | Send as follow-up (queue behind yield) |
+| `Enter` while a turn runs | Steer the running turn |
+| `⌘Enter` (`Ctrl+Enter` on Windows and Linux) | Queue a follow-up for when the turn ends; on macOS `⌃Enter` does this too |
 | `⌃R` | Toggle history search overlay |
 | `⌃G` | Open fullscreen composer editor |
 | `↑` (first line) | Recall older prompt from history |
@@ -53,6 +54,14 @@ These work when the input box is focused:
 | `Tab` / `Enter` (in autocomplete) | Accept completion |
 | `Esc` (in autocomplete) | Close menu |
 | `Esc` (in paste menu) | Paste inline |
+
+## Tabs
+
+| Key | Action |
+|---|---|
+| `⌘1`–`⌘9` | Select a tab (`⌘9` selects the last) |
+| `⌃Tab` / `⌃⇧Tab` | Next / previous tab |
+| `⌥⇧⌘←` / `⌥⇧⌘→` | Move the current tab |
 
 ## Find in the Conversation
 

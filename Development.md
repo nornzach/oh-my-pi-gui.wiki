@@ -104,13 +104,13 @@ The canonical, step-by-step procedure is the [Release Runbook in `AGENTS.md`](ht
 7. **Publish** — the GitHub Release with both DMGs, both ZIPs, blockmaps and the merged `latest-mac.yml`; record the monorepo commit the sidecars were built from.
 8. **Windows and Linux** — built by CI on release publish (`release-windows.yml`, `release-linux.yml`): each reproduces the sidecar from `sidecar-source.json`'s monorepo pin, smoke-tests it, and attaches its installers plus `latest.yml` / `latest-linux.yml`.
 
-v0.9.27 bundles omp from upstream `main` past **18.12.6**, monorepo commit `6484c767`. The sidecar is compiled from whatever `nornzach/oh-my-pi` checkout you ran `build:omp` against, so always record the revision.
+v0.9.37 bundles omp from upstream `main` past **18.17.0**, monorepo commit `4f05e213`, with its native addon from npm 18.17.0. The sidecar is compiled from whatever `nornzach/oh-my-pi` checkout you ran `build:omp` against, so always record the revision.
 
 ## Code Conventions
 
 - **No `any` types** — use proper TypeScript types everywhere
 - **Private fields** — use `#private` class fields, not underscore convention
-- **i18n** — all user-facing strings go through `useT()` hook; update both `en.ts` and `zh.ts`
+- **i18n** — all user-facing strings go through `useT()` hook; update `en.ts`, `zh.ts` and `ru.ts`
 - **Markdown rendering** — always sanitize model output through `MarkdownRenderer`
 - **Tests** — use the linkedom harness pattern for DOM testing
 
@@ -144,12 +144,12 @@ Format monorepo files with the monorepo's own tooling (`oxfmt` / `oxlint`), not 
 | `check-protocol.ts` | Diff the renderer's RPC types against the adjacent `coding-agent` source |
 | `lint-surfaces.mjs` | Enforce the surface-color and typography policy |
 | `gen-types.ts` / `gen-icons.ts` / `gen-settings-schema.ts` | Code generation |
-| `capture-showcase.ts` + `showcase-data.ts` / `showcase-fixture.ts` | Regenerate `docs/screenshots/<lang>/` against a synthetic fixture workspace |
+| `capture-showcase.ts` + `showcase-data.ts` / `showcase-fixture.ts` | Regenerate `docs/screenshots/<lang>/` and the landing page's `site/assets/` against a synthetic fixture workspace |
 | `smoke-sidecar.mjs` | Smoke-test the sidecar binary |
 | `sync-upstream.sh` | Sync monorepo with upstream |
 | `protocol/contract.ts` | The RPC contract fixture `check:protocol` compares against |
 
-The capture writes PNGs to `docs/screenshots/<lang>/`; the landing page ships WebP copies under `site/assets/`. Screenshots are never captured from a real working directory — `showcase-fixture.ts` builds a throwaway project so nothing personal can end up in a published image.
+Run `bun run build && bun scripts/capture-showcase.ts`. The capture writes PNGs to `docs/screenshots/<lang>/`, then cuts the landing page's WebP copies into `site/assets/`, which needs `cwebp`. This wiki links the English PNGs from the repository's `main` branch, so its images update with them. Screenshots are never captured from a real working directory — `showcase-fixture.ts` builds a throwaway project so nothing personal can end up in a published image.
 
 ## Public Site
 

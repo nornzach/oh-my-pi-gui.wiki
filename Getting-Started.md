@@ -2,12 +2,12 @@
 
 ## 1. Install
 
-Download the v0.9.27 package for your platform from [GitHub Releases](https://github.com/nornzach/oh-my-pi-gui/releases/tag/v0.9.27). macOS releases ship both architectures:
+Download the v0.9.37 package for your platform from [GitHub Releases](https://github.com/nornzach/oh-my-pi-gui/releases/tag/v0.9.37). macOS releases ship both architectures:
 
 | Architecture | File |
 |---|---|
-| Apple Silicon | `omp-0.9.27-arm64.dmg` |
-| Intel | `omp-0.9.27.dmg` |
+| Apple Silicon | `omp-0.9.37-arm64.dmg` |
+| Intel | `omp-0.9.37.dmg` |
 
 Open the `.dmg` and drag **omp** into **Applications**.
 
@@ -17,8 +17,8 @@ Windows x64 releases provide two packages:
 
 | Package | File |
 |---|---|
-| Installer | `omp-0.9.27-setup.exe` |
-| Portable | `omp-0.9.27-portable.exe` |
+| Installer | `omp-0.9.37-setup.exe` |
+| Portable | `omp-0.9.37-portable.exe` |
 
 The Windows package is currently unsigned. After confirming the download source, SmartScreen may require **More info → Run anyway** on first launch.
 
@@ -26,19 +26,18 @@ Linux x64 releases provide two packages:
 
 | Package | File |
 |---|---|
-| AppImage | `omp-0.9.27.AppImage` |
-| Debian/Ubuntu | `omp_0.9.27_amd64.deb` |
+| AppImage | `omp-0.9.37.AppImage` |
+| Debian/Ubuntu | `omp_0.9.37_amd64.deb` |
 
-Make the AppImage executable (`chmod +x omp-0.9.27.AppImage`) and run it, or install the `.deb` with `sudo apt install ./omp_0.9.27_amd64.deb`.
+Make the AppImage executable (`chmod +x omp-0.9.37.AppImage`) and run it, or install the `.deb` with `sudo apt install ./omp_0.9.37_amd64.deb`.
 
 ## 2. Sign In to a Provider
 
 1. Open **omp** from Applications
-2. Press `⌘,` to open Settings
-3. Navigate to **Providers**
-4. Sign in via **OAuth** (browser flow) or paste an **API key**
+2. In the sidebar, open **More → Providers & login**
+3. Sign in via **OAuth** (browser flow) or paste an **API key**
 
-Supported providers include OpenAI, Anthropic, Google, Grok, and 50+ others. Third-party OpenAI or Anthropic Messages providers can be added by API endpoint. Upstream `/v1/models` discovery is opt-in: leave it disabled for manual model lists, or enable it when you want to import the provider's catalog.
+Supported providers include OpenAI, Anthropic, Google, Grok, and 50+ others. Third-party OpenAI or Anthropic Messages providers can be added by API endpoint: click **Add provider**, fill in the URL, then **Fetch models** to pull the provider's list, pick the models you want, and edit any row before saving. Keeping the list updated automatically is a separate choice under **Advanced options**.
 
 ## 3. Start Your First Session
 
@@ -63,6 +62,7 @@ Press `⌘K` to open the command palette. Every omp `/` command is available as 
 
 - Press `⌘T` to spawn a new agent tab, `⇧⌘T` for a chat tab, or `⌥T` for a worktree tab
 - Each tab runs independently — background tabs keep running while you work elsewhere
+- Drag a tab to reorder the bar, and press `⌘1`–`⌘9` to jump to a tab
 - Drag a tab into the workspace, or right-click it and choose a split direction, to keep two isolated sessions visible side by side or stacked
 - Optionally bind a tab to a git worktree (`omp/gui/<name>`) so parallel tabs never step on each other's files
 
