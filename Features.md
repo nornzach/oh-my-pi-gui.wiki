@@ -135,7 +135,7 @@ The drawer is reserved for secondary workspace inspection:
 | **Overview** | Where the drawer opens: context use by category, folder, branch and model, uncommitted files, what is running (the agent, subagents, side questions, todo progress) and each MCP server's state, with links to the full views. Chat tabs show only context, workspace and running work |
 | **Side questions** | This session's `/btw` topics and their full threads, with follow-up, stop, copy and branch |
 | **Changes** | File diffs from agent edits |
-| **Files** | Workspace file tree plus in-drawer Markdown and text previews for local response links; right-click a file to reveal, open, preview or copy its path |
+| **Files** | Workspace file tree plus in-drawer Markdown, text and image previews (PNG, JPEG, GIF, WebP, AVIF, BMP, ICO and SVG; click an image to zoom) for local response links; right-click a file to reveal, open, preview or copy its path |
 | **Agents** | This turn's agents or all of them, as a list or a graph, with pause, stop and expand |
 | **Terminal** | Terminal sessions for the workspace. The agent can also work in sessions you watch here, on this machine or over SSH; password, passphrase and new-host prompts wait for you, and the agent never sees what you type |
 | **Browser** | An in-app browser page |
@@ -187,6 +187,8 @@ Every omp slash command is available as a grouped, searchable menu:
 ## Proxy Support
 
 The app resolves proxy settings in order:
-1. Explicit GUI preference (Settings → GUI → HTTP proxy)
+1. Explicit GUI preference (Settings → System & advanced → Advanced → HTTP proxy)
 2. Inherited env vars (terminal launch)
 3. macOS system proxy (auto-detected via Chromium PAC resolution)
+
+The agent can only use HTTP and HTTPS proxies. The HTTP proxy setting refuses anything else with an explanation, and a SOCKS proxy from a saved setting, the environment or the system is skipped with a warning, so use your proxy client's HTTP port.

@@ -8,7 +8,7 @@ omp GUI is a desktop app for macOS, Windows, and Linux that wraps the omp coding
 
 ![omp GUI with a finished conversation and the Agents card](https://raw.githubusercontent.com/nornzach/oh-my-pi-gui/main/docs/screenshots/en/01-conversation.png)
 
-The current release is **v0.9.37**, bundling omp from upstream `main` past v18.17.0 (monorepo commit `4f05e213`). Highlights: **Fetch models** for custom providers (pull your endpoint's list, pick models, edit them before saving), **generated session titles**, a **tidier sidebar** that keeps forks one level deep and labels subagents by their task, one **window header** across macOS, Windows and Linux, and collaboration joins that work again. Earlier releases added the **theme editor** and custom themes (0.9.35, 0.9.36), prompt-cache status in Session Info (0.9.36), a bell for finished scheduled runs and chat-tab settings (0.9.34), agent terminal sessions and scheduled-task depth (0.9.33), tab reordering and split pairs (0.9.32), provider quotas (0.9.31), clickable links and paths (0.9.30), and subagent pages (0.9.28). See the [release notes](https://github.com/nornzach/oh-my-pi-gui/releases/tag/v0.9.37); they are authoritative.
+The current release is **v0.9.38**, bundling omp from upstream `main` past v18.17.0 (monorepo commit `3b1f13b1`). Highlights: **image previews** in the Files panel, **readable error messages** in your language with the original text under "Technical details", and SOCKS proxies that no longer break Fetch models and chat. Earlier releases added **Fetch models** for custom providers, generated session titles, a tidier sidebar and one window header across platforms (0.9.37), the **theme editor** and custom themes (0.9.35, 0.9.36), prompt-cache status in Session Info (0.9.36), a bell for finished scheduled runs and chat-tab settings (0.9.34), agent terminal sessions and scheduled-task depth (0.9.33), tab reordering and split pairs (0.9.32), provider quotas (0.9.31), clickable links and paths (0.9.30), and subagent pages (0.9.28). See the [release notes](https://github.com/nornzach/oh-my-pi-gui/releases/tag/v0.9.38); they are authoritative.
 
 ## Quick Links
 
@@ -45,16 +45,16 @@ The current release is **v0.9.37**, bundling omp from upstream `main` past v18.1
 
 ## Install
 
-Choose the package for your platform from [GitHub Releases](https://github.com/nornzach/oh-my-pi-gui/releases/tag/v0.9.37):
+Choose the package for your platform from [GitHub Releases](https://github.com/nornzach/oh-my-pi-gui/releases/tag/v0.9.38):
 
 | Platform | Download |
 |---|---|
-| macOS Apple Silicon | `omp-0.9.37-arm64.dmg` |
-| macOS Intel | `omp-0.9.37.dmg` |
-| Windows x64 installer | `omp-0.9.37-setup.exe` |
-| Windows x64 portable | `omp-0.9.37-portable.exe` |
-| Linux x64 AppImage | `omp-0.9.37.AppImage` |
-| Linux x64 Debian/Ubuntu | `omp_0.9.37_amd64.deb` |
+| macOS Apple Silicon | `omp-0.9.38-arm64.dmg` |
+| macOS Intel | `omp-0.9.38.dmg` |
+| Windows x64 installer | `omp-0.9.38-setup.exe` |
+| Windows x64 portable | `omp-0.9.38-portable.exe` |
+| Linux x64 AppImage | `omp-0.9.38.AppImage` |
+| Linux x64 Debian/Ubuntu | `omp_0.9.38_amd64.deb` |
 
 On macOS, open the DMG and drag **omp** to **Applications**. The app and bundled sidecar are ad-hoc signed but not notarized, so the first launch may require **right-click → Open**. Windows packages are currently unsigned; SmartScreen may require **More info → Run anyway** after confirming the source. On Linux, make the AppImage executable (`chmod +x`) or install the `.deb`.
 
