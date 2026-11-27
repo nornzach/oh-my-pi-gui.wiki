@@ -5,7 +5,7 @@
 - **Git** (required for all targets)
 - **macOS** (required for DMG build targets)
 - **Windows x64** can be cross-built from macOS or Linux; Windows runtime smoke testing still needs a Windows x64 host.
-- **Linux x64** release packages (AppImage + deb) are built by CI (`.github/workflows/release-linux.yml`), not locally.
+- **Linux x64** release packages (AppImage, deb, and RPM) are built by CI (`.github/workflows/release-linux.yml`), not locally.
 - **Bun >= 1.4** (`build:omp` fails on 1.3 — check `bun --version` before packaging, and beware a Homebrew `bun` earlier than the one in `~/.bun/bin`)
 - Two repos checked out in a nested layout:
 
@@ -99,12 +99,10 @@ The canonical, step-by-step procedure is the [Release Runbook in `AGENTS.md`](ht
 2. **Upstream sync** — `bash packages/gui/scripts/sync-upstream.sh`; push monorepo results to the fork.
 3. **Release prep** — bump `package.json`, write the `CHANGELOG.md` section, update the README (English **and** 中文), then `bunx vitest run && bun run check:types && bun run build`.
 4. **Commit, tag, push** — `release(gui): vX.Y.Z`, tag `vX.Y.Z`.
-5. **Sidecars** — `bun run build:omp` and `bun run build:omp:x64`, `file` to confirm each architecture, `bun scripts/smoke-sidecar.mjs` on each.
-6. **Installers** — `bun run package:mac:arm64 -- --publish never` and `bun run package:mac:x64 -- --publish never` (never plain `package:mac`); verify `codesign --verify --deep --strict` and the bundled sidecar's architecture; merge both architectures into one `latest-mac.yml`.
-7. **Publish** — the GitHub Release with both DMGs, both ZIPs, blockmaps and the merged `latest-mac.yml`; record the monorepo commit the sidecars were built from.
-8. **Windows and Linux** — built by CI on release publish (`release-windows.yml`, `release-linux.yml`): each reproduces the sidecar from `sidecar-source.json`'s monorepo pin, smoke-tests it, and attaches its installers plus `latest.yml` / `latest-linux.yml`.
+5. **Publish** the GitHub Release. The macOS, Windows, and Linux workflows build sidecars from the tagged `sidecar-source.json`, run smoke tests, and upload the installers and updater feeds.
+6. **Verify downloads** on the release page. Check both macOS architectures in `latest-mac.yml` and the Windows and Linux packages in their respective feeds.
 
-v0.9.38 bundles omp from upstream `main` past **18.17.0**, monorepo commit `3b1f13b1`, with its native addon from npm 18.17.0. The sidecar is compiled from whatever `nornzach/oh-my-pi` checkout you ran `build:omp` against, so always record the revision.
+For v1.0.5, the [tagged sidecar manifest](https://github.com/nornzach/oh-my-pi-gui/blob/v1.0.5/sidecar-source.json) identifies the exact OMP Core 19.2.1 source used by all three workflows.
 
 ## Code Conventions
 

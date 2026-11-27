@@ -8,7 +8,7 @@ omp GUI is a desktop app for macOS, Windows, and Linux that wraps the omp coding
 
 ![omp GUI with a finished conversation and the Agents card](https://raw.githubusercontent.com/nornzach/oh-my-pi-gui/main/docs/screenshots/en/01-conversation.png)
 
-The current release is **v0.9.38**, bundling omp from upstream `main` past v18.17.0 (monorepo commit `3b1f13b1`). Highlights: **image previews** in the Files panel, **readable error messages** in your language with the original text under "Technical details", and SOCKS proxies that no longer break Fetch models and chat. Earlier releases added **Fetch models** for custom providers, generated session titles, a tidier sidebar and one window header across platforms (0.9.37), the **theme editor** and custom themes (0.9.35, 0.9.36), prompt-cache status in Session Info (0.9.36), a bell for finished scheduled runs and chat-tab settings (0.9.34), agent terminal sessions and scheduled-task depth (0.9.33), tab reordering and split pairs (0.9.32), provider quotas (0.9.31), clickable links and paths (0.9.30), and subagent pages (0.9.28). See the [release notes](https://github.com/nornzach/oh-my-pi-gui/releases/tag/v0.9.38); they are authoritative.
+[v1.0.5](https://github.com/nornzach/oh-my-pi-gui/releases/tag/v1.0.5) bundles OMP Core 19.2.1. Dynamic view folds reasoning and tool steps when the answer starts. Tasks and subagents appear on the right and remain available when you reopen a session.
 
 ## Quick Links
 
@@ -34,7 +34,7 @@ The current release is **v0.9.38**, bundling omp from upstream `main` past v18.1
 - **Semantic find** — the `find` tool's ranked hits, verified passages and coverage render natively
 - **Model delegation** — tag a model with `^provider/model`; delegations show as chips on your messages
 - **Model roles** — assign chat and specialist roles (image, web, speech, dictation, judge) with backend-filtered candidates
-- **Conversation dock** — large Todo and Agents collections stay compact, avoid nested scrollbars, and expand into a focused full-list view
+- **Task activity** — view tasks and subagents on the right edge of a conversation or in the open drawer.
 - **Model & provider management** — OAuth login, **Fetch models** for custom endpoints with rows you can edit before saving, model comparison, usage dashboard, provider quotas in the tray menu and sidebar
 - **Themes** — built-in themes, custom theme files, and a **theme editor** that builds a theme from a few colors with a live preview
 - **Subagents** — a live page for each subagent in its own tab, agents under their session in the sidebar, and an Agents tab in the drawer
@@ -45,16 +45,17 @@ The current release is **v0.9.38**, bundling omp from upstream `main` past v18.1
 
 ## Install
 
-Choose the package for your platform from [GitHub Releases](https://github.com/nornzach/oh-my-pi-gui/releases/tag/v0.9.38):
+Choose the package for your platform from [GitHub Releases](https://github.com/nornzach/oh-my-pi-gui/releases/tag/v1.0.5):
 
 | Platform | Download |
 |---|---|
-| macOS Apple Silicon | `omp-0.9.38-arm64.dmg` |
-| macOS Intel | `omp-0.9.38.dmg` |
-| Windows x64 installer | `omp-0.9.38-setup.exe` |
-| Windows x64 portable | `omp-0.9.38-portable.exe` |
-| Linux x64 AppImage | `omp-0.9.38.AppImage` |
-| Linux x64 Debian/Ubuntu | `omp_0.9.38_amd64.deb` |
+| macOS Apple Silicon | `omp-1.0.5-arm64.dmg` |
+| macOS Intel | `omp-1.0.5.dmg` |
+| Windows x64 installer | `omp-1.0.5-setup.exe` |
+| Windows x64 portable | `omp-1.0.5-portable.exe` |
+| Linux x64 AppImage | `omp-1.0.5.AppImage` |
+| Linux x64 Debian/Ubuntu | `omp_1.0.5_amd64.deb` |
+| Fedora x64 | RPM from the release assets |
 
 On macOS, open the DMG and drag **omp** to **Applications**. The app and bundled sidecar are ad-hoc signed but not notarized, so the first launch may require **right-click → Open**. Windows packages are currently unsigned; SmartScreen may require **More info → Run anyway** after confirming the source. On Linux, make the AppImage executable (`chmod +x`) or install the `.deb`.
 
